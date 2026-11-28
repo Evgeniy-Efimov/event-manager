@@ -1,5 +1,5 @@
-﻿using EventManager.DataAccess.DbContexts;
-using EventManager.DataAccess.Extensions;
+﻿using EventManager.Infrastructure.DbContexts;
+using EventManager.Infrastructure.Extensions;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using Testcontainers.PostgreSql;

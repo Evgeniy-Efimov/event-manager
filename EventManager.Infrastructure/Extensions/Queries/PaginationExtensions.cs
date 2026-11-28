@@ -1,6 +1,6 @@
 ﻿using EventManager.Domain.Constants;
 
-namespace EventManager.DataAccess.Extensions.Queries;
+namespace EventManager.Infrastructure.Extensions.Queries;
 
 public static class PaginationExtensions
 {

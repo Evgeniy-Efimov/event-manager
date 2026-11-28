@@ -1,8 +1,8 @@
 ﻿using EventManager.Application.BackgroundServices;
 using EventManager.Application.Services;
 using EventManager.Application.Services.Interfaces;
-using EventManager.DataAccess.Extensions;
 using EventManager.Domain.Models;
+using EventManager.Infrastructure.Extensions;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using System.Threading.Channels;
@@ -16,7 +16,7 @@ public static class ServiceExtensions
         return services
             .AddSingleton<IDateTimeProvider, UtcDateTimeProvider>()
 
-            .AddDataAccess(configuration)
+            .AddInfrastructure(configuration)
             .AddInMemoryQueue<Booking>()
             .AddSingleton<ILockProvider<Event>, SemaphoreLockProvider<Event>>()
 

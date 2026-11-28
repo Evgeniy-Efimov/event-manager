@@ -1,8 +1,8 @@
 ﻿using EventManager.Application.Models.DTO.Events;
 using EventManager.Application.Services.Interfaces;
-using EventManager.DataAccess.Models.Exceptions;
 using EventManager.Domain.Constants;
 using EventManager.Domain.Models;
+using EventManager.Infrastructure.Models.Exceptions;
 using EventManager.UnitTests.Fixtures;
 using Moq;
 using System.Collections;

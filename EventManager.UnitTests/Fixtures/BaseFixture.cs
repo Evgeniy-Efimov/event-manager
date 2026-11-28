@@ -1,7 +1,7 @@
 ﻿using EventManager.Application.Services.Interfaces;
-using EventManager.DataAccess.DbContexts;
 using EventManager.Domain.Enums;
 using EventManager.Domain.Models;
+using EventManager.Infrastructure.DbContexts;
 using Microsoft.EntityFrameworkCore;
 using Moq;
 

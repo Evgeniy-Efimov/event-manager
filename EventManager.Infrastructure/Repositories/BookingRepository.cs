@@ -1,10 +1,10 @@
-﻿using EventManager.DataAccess.DbContexts;
-using EventManager.DataAccess.Models.Exceptions;
-using EventManager.Domain.Models;
+﻿using EventManager.Domain.Models;
 using EventManager.Domain.Repositories;
+using EventManager.Infrastructure.DbContexts;
+using EventManager.Infrastructure.Models.Exceptions;
 using Microsoft.EntityFrameworkCore;
 
-namespace EventManager.DataAccess.Repositories;
+namespace EventManager.Infrastructure.Repositories;
 
 public class BookingRepository(AppDbContext context) : IBookingRepository
 {

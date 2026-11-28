@@ -2,9 +2,9 @@
 using EventManager.Application.Models.DTO.Booking;
 using EventManager.Application.Models.Exceptions;
 using EventManager.Application.Services.Interfaces;
-using EventManager.DataAccess.Models.Exceptions;
 using EventManager.Domain.Enums;
 using EventManager.Domain.Models;
+using EventManager.Infrastructure.Models.Exceptions;
 using EventManager.UnitTests.Fixtures;
 using Microsoft.Extensions.DependencyInjection;
 using Moq;

@@ -1,6 +1,6 @@
-﻿using EventManager.DataAccess.DbContexts;
-using EventManager.DataAccess.Repositories;
-using EventManager.Domain.Repositories;
+﻿using EventManager.Domain.Repositories;
+using EventManager.Infrastructure.DbContexts;
+using EventManager.Infrastructure.Repositories;
 
 namespace EventManager.IntegrationTests.Factories;
 

@@ -1,7 +1,7 @@
 ﻿using EventManager.Domain.Models;
 using EventManager.Domain.Models.Queries;
 
-namespace EventManager.DataAccess.Extensions.Queries;
+namespace EventManager.Infrastructure.Extensions.Queries;
 
 public static class EventQueryExtensions
 {

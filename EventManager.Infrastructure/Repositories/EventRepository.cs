@@ -1,12 +1,12 @@
-﻿using EventManager.DataAccess.DbContexts;
-using EventManager.DataAccess.Extensions.Queries;
-using EventManager.DataAccess.Models.Exceptions;
-using EventManager.Domain.Models;
+﻿using EventManager.Domain.Models;
 using EventManager.Domain.Models.Queries;
 using EventManager.Domain.Repositories;
+using EventManager.Infrastructure.DbContexts;
+using EventManager.Infrastructure.Extensions.Queries;
+using EventManager.Infrastructure.Models.Exceptions;
 using Microsoft.EntityFrameworkCore;
 
-namespace EventManager.DataAccess.Repositories;
+namespace EventManager.Infrastructure.Repositories;
 
 public class EventRepository(AppDbContext context) : IEventRepository
 {

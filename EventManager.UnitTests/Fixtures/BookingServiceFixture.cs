@@ -1,8 +1,8 @@
 ﻿using EventManager.Application.Services;
 using EventManager.Application.Services.Interfaces;
-using EventManager.DataAccess.DbContexts;
-using EventManager.DataAccess.Repositories;
 using EventManager.Domain.Models;
+using EventManager.Infrastructure.DbContexts;
+using EventManager.Infrastructure.Repositories;
 using Microsoft.Extensions.DependencyInjection;
 using System.Threading.Channels;
 

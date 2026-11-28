@@ -1,5 +1,5 @@
 using EventManager.Application.Extensions;
-using EventManager.DataAccess.DbContexts;
+using EventManager.Infrastructure.DbContexts;
 using EventManager.WebApi.Configuration;
 using EventManager.WebApi.Handlers;
 using Microsoft.EntityFrameworkCore;

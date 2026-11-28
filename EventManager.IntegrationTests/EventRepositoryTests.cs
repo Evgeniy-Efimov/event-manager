@@ -1,5 +1,5 @@
-﻿using EventManager.DataAccess.DbContexts;
-using EventManager.DataAccess.Models.Exceptions;
+﻿using EventManager.Infrastructure.DbContexts;
+using EventManager.Infrastructure.Models.Exceptions;
 using EventManager.Domain.Constants;
 using EventManager.Domain.Models;
 using EventManager.Domain.Models.Queries;
