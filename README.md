@@ -373,9 +373,21 @@ POST http://localhost:5226/api/events/1b2c3d4e-5f60-4a7b-8c9d-0e1f2a3b4c5d/book
 
 ### Структура проекта
 
-- **EventManager.Domain**: доменные модели бизнес-логики
-- **EventManager.Application**: бизнес-логика, DTO модели, маппинг
-- **EventManager.WebApi**: HTTP контроллеры, обработка ошибок в запросах
+- **EventManager.Domain**  
+  Доменные сущности и доменные исключения  
+  **Зависимости:** отсутствуют
+
+- **EventManager.Application**  
+  Use cases, сервисы, интерфейсы портов (репозитории) и DTO модели  
+  **Зависимости:** Domain
+
+- **EventManager.Infrastructure**  
+  Реализации портов (репозитории), `DbContext`, миграции  
+  **Зависимости:** Application, Domain
+
+- **EventManager.WebApi**  
+  Контроллеры, HTTP-маппинг, регистрация зависимостей  
+  **Зависимости:** Application, Infrastructure
 
 ## Запуск сервиса
 
