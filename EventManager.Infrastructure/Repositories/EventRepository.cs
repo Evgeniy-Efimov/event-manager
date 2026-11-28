@@ -1,9 +1,9 @@
-﻿using EventManager.Domain.Models;
-using EventManager.Domain.Models.Queries;
-using EventManager.Domain.Repositories;
+﻿using EventManager.Application.Models.Queries;
+using EventManager.Application.Repositories;
+using EventManager.Domain.Models;
+using EventManager.Domain.Models.Exceptions;
 using EventManager.Infrastructure.DbContexts;
 using EventManager.Infrastructure.Extensions.Queries;
-using EventManager.Infrastructure.Models.Exceptions;
 using Microsoft.EntityFrameworkCore;
 
 namespace EventManager.Infrastructure.Repositories;

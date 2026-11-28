@@ -2,8 +2,6 @@
 using EventManager.Application.Services;
 using EventManager.Application.Services.Interfaces;
 using EventManager.Domain.Models;
-using EventManager.Infrastructure.Extensions;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using System.Threading.Channels;
 
@@ -11,12 +9,11 @@ namespace EventManager.Application.Extensions;
 
 public static class ServiceExtensions
 {
-    public static IServiceCollection AddEventManager(this IServiceCollection services, IConfiguration configuration)
+    public static IServiceCollection AddApplicationServices(this IServiceCollection services)
     {
         return services
             .AddSingleton<IDateTimeProvider, UtcDateTimeProvider>()
 
-            .AddInfrastructure(configuration)
             .AddInMemoryQueue<Booking>()
             .AddSingleton<ILockProvider<Event>, SemaphoreLockProvider<Event>>()
 

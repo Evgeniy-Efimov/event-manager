@@ -1,4 +1,4 @@
-﻿using EventManager.Domain.Repositories;
+﻿using EventManager.Application.Repositories;
 using EventManager.Infrastructure.DbContexts;
 using EventManager.Infrastructure.Repositories;
 

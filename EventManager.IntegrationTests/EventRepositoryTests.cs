@@ -1,9 +1,9 @@
-﻿using EventManager.Infrastructure.DbContexts;
-using EventManager.Infrastructure.Models.Exceptions;
-using EventManager.Domain.Constants;
+﻿using EventManager.Application.Constants;
+using EventManager.Application.Models.Queries;
+using EventManager.Application.Repositories;
 using EventManager.Domain.Models;
-using EventManager.Domain.Models.Queries;
-using EventManager.Domain.Repositories;
+using EventManager.Domain.Models.Exceptions;
+using EventManager.Infrastructure.DbContexts;
 using EventManager.IntegrationTests.Factories;
 using EventManager.IntegrationTests.Fixtures;
 using EventManager.IntegrationTests.TestData;

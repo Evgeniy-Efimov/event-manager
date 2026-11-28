@@ -1,4 +1,4 @@
-﻿using EventManager.Domain.Constants;
+﻿using EventManager.Application.Constants;
 
 namespace EventManager.Infrastructure.Extensions.Queries;
 

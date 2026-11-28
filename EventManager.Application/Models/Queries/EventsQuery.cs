@@ -1,6 +1,6 @@
-﻿using EventManager.Domain.Constants;
+﻿using EventManager.Application.Constants;
 
-namespace EventManager.Domain.Models.Queries;
+namespace EventManager.Application.Models.Queries;
 
 public record EventsQuery(
     int Page = PaginationConstants.DefaultPage,

@@ -1,5 +1,5 @@
 ﻿using EventManager.Application.Models.Exceptions;
-using EventManager.Infrastructure.Models.Exceptions;
+using EventManager.Domain.Models.Exceptions;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 

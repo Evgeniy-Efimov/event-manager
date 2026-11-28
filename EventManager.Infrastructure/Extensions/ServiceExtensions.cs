@@ -1,4 +1,4 @@
-﻿using EventManager.Domain.Repositories;
+﻿using EventManager.Application.Repositories;
 using EventManager.Infrastructure.DbContexts;
 using EventManager.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -9,7 +9,7 @@ namespace EventManager.Infrastructure.Extensions;
 
 public static class ServiceExtensions
 {
-    public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
+    public static IServiceCollection AddInfrastructureServices(this IServiceCollection services, IConfiguration configuration)
     {
         return services
             .AddDbContext<AppDbContext>(options => options

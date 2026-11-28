@@ -1,5 +1,6 @@
 using EventManager.Application.Extensions;
 using EventManager.Infrastructure.DbContexts;
+using EventManager.Infrastructure.Extensions;
 using EventManager.WebApi.Configuration;
 using EventManager.WebApi.Handlers;
 using Microsoft.EntityFrameworkCore;
@@ -33,7 +34,8 @@ builder.Services.AddCors(options =>
               .AllowCredentials();
     });
 });
-builder.Services.AddEventManager(builder.Configuration);
+builder.Services.AddApplicationServices();
+builder.Services.AddInfrastructureServices(builder.Configuration);
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options => options.IncludeXmlComments(Assembly.GetExecutingAssembly()));

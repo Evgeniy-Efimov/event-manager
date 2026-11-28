@@ -1,6 +1,6 @@
 ﻿using EventManager.Domain.Models;
 
-namespace EventManager.Domain.Repositories;
+namespace EventManager.Application.Repositories;
 
 public interface IBookingRepository
 {

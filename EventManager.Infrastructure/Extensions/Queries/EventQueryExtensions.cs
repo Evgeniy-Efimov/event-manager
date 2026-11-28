@@ -1,5 +1,5 @@
-﻿using EventManager.Domain.Models;
-using EventManager.Domain.Models.Queries;
+﻿using EventManager.Application.Models.Queries;
+using EventManager.Domain.Models;
 
 namespace EventManager.Infrastructure.Extensions.Queries;
 

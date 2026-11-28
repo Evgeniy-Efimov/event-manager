@@ -1,9 +1,9 @@
 ﻿using EventManager.Application.Extensions.Mapping.Events;
 using EventManager.Application.Models.DTO;
 using EventManager.Application.Models.DTO.Events;
+using EventManager.Application.Repositories;
 using EventManager.Application.Services.Interfaces;
 using EventManager.Domain.Models;
-using EventManager.Domain.Repositories;
 
 namespace EventManager.Application.Services;
 

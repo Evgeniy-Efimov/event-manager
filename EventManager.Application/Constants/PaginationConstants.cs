@@ -1,4 +1,4 @@
-﻿namespace EventManager.Domain.Constants;
+﻿namespace EventManager.Application.Constants;
 
 public static class PaginationConstants
 {

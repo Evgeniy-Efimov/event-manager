@@ -1,4 +1,4 @@
-﻿namespace EventManager.Infrastructure.Models.Exceptions;
+﻿namespace EventManager.Domain.Models.Exceptions;
 
 public class NotFoundException(string message) : Exception(message)
 {
