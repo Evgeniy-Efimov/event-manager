@@ -1,4 +1,4 @@
-﻿namespace EventManager.Application.Models.Exceptions;
+﻿namespace EventManager.Domain.Models.Exceptions;
 
 public class NoAvailableSeatsException() : Exception("No available seats for this event")
 {

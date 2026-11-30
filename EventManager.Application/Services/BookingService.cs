@@ -7,6 +7,7 @@ using EventManager.Application.Repositories;
 using EventManager.Application.Services.Interfaces;
 using EventManager.Domain.Enums;
 using EventManager.Domain.Models;
+using EventManager.Domain.Models.Exceptions;
 
 namespace EventManager.Application.Services;
 
