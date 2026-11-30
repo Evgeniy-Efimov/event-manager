@@ -1,8 +1,8 @@
 ﻿using EventManager.Application.Models.DTO;
 using EventManager.Application.Models.DTO.Booking;
 using EventManager.Application.Models.DTO.Events;
-using EventManager.Application.Models.Exceptions;
 using EventManager.Application.Services.Interfaces;
+using EventManager.Domain.Models.Exceptions;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EventManager.WebApi.Controllers;

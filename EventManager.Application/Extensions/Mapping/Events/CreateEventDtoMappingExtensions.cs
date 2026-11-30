@@ -1,6 +1,6 @@
 ﻿using EventManager.Application.Models.DTO.Events;
-using EventManager.Application.Models.Exceptions;
 using EventManager.Domain.Models;
+using EventManager.Domain.Models.Exceptions;
 
 namespace EventManager.Application.Extensions.Mapping.Events;
 

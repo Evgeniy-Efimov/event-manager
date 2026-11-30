@@ -1,4 +1,6 @@
-﻿namespace EventManager.Domain.Models;
+﻿using EventManager.Domain.Models.Exceptions;
+
+namespace EventManager.Domain.Models;
 
 public class Event : BaseEntity
 {
@@ -29,6 +31,15 @@ public class Event : BaseEntity
         AvailableSeats = availableSeats ?? totalSeats;
         StartAt = startAt;
         EndAt = endAt;
+    }
+
+    public void Update(string title, string? description, DateTime? startAt, DateTime? endAt, DateTime updatedAt)
+    {
+        Title = title;
+        Description = description;
+        StartAt = startAt ?? throw new ValidationException("StartAt required");
+        EndAt = endAt ?? throw new ValidationException("EndAt required");
+        UpdatedAt = updatedAt;
     }
 
     public bool TryReserveSeats(int count = 1)

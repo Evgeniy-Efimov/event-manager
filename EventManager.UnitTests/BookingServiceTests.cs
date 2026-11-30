@@ -1,6 +1,5 @@
 ﻿using EventManager.Application.Constants;
 using EventManager.Application.Models.DTO.Booking;
-using EventManager.Application.Models.Exceptions;
 using EventManager.Application.Services.Interfaces;
 using EventManager.Domain.Enums;
 using EventManager.Domain.Models;
