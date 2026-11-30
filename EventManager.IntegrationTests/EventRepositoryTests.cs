@@ -1,9 +1,9 @@
-﻿using EventManager.DataAccess.DbContexts;
-using EventManager.DataAccess.Models.Exceptions;
-using EventManager.Domain.Constants;
+﻿using EventManager.Application.Constants;
+using EventManager.Application.Models.Queries;
+using EventManager.Application.Repositories;
 using EventManager.Domain.Models;
-using EventManager.Domain.Models.Queries;
-using EventManager.Domain.Repositories;
+using EventManager.Domain.Models.Exceptions;
+using EventManager.Infrastructure.DbContexts;
 using EventManager.IntegrationTests.Factories;
 using EventManager.IntegrationTests.Fixtures;
 using EventManager.IntegrationTests.TestData;
@@ -15,7 +15,7 @@ namespace EventManager.IntegrationTests;
 public class EventRepositoryTests(PostgreSqlContainerFixture fixture) : PostgreSqlTestBase(fixture)
 {
     private static IEventRepository CreateEventRepository(AppDbContext context) => ServiceFactory.CreateEventRepository(context);
-    
+
     [Fact]
     public async Task Create_NewEvent_Success()
     {
@@ -249,7 +249,7 @@ public class EventRepositoryTests(PostgreSqlContainerFixture fixture) : PostgreS
                     .ToArray(),
                 existedEvents.Count(e => e.Title.Contains(upperTitleFilter, StringComparison.OrdinalIgnoreCase))
             };
-            
+
             var fromFilter = now.AddDays(50);
 
             yield return new object[]

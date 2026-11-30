@@ -1,4 +1,4 @@
-﻿using EventManager.DataAccess.DbContexts;
+﻿using EventManager.Infrastructure.DbContexts;
 using EventManager.IntegrationTests.Fixtures;
 
 namespace EventManager.IntegrationTests;

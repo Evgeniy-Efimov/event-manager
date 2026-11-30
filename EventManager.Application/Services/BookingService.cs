@@ -2,11 +2,11 @@
 using EventManager.Application.Extensions.Mapping.Booking;
 using EventManager.Application.Extensions.Mapping.Events;
 using EventManager.Application.Models.DTO.Booking;
-using EventManager.Application.Models.Exceptions;
+using EventManager.Application.Repositories;
 using EventManager.Application.Services.Interfaces;
 using EventManager.Domain.Enums;
 using EventManager.Domain.Models;
-using EventManager.Domain.Repositories;
+using EventManager.Domain.Models.Exceptions;
 
 namespace EventManager.Application.Services;
 
@@ -95,7 +95,7 @@ public class BookingService(
             throw new ValidationException($"Can't process booking in status '{booking.Status}'");
 
         process(booking);
-        
+
         return booking;
     }
 }

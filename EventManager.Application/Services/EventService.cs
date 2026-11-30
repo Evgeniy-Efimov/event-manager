@@ -1,9 +1,9 @@
 ﻿using EventManager.Application.Extensions.Mapping.Events;
 using EventManager.Application.Models.DTO;
 using EventManager.Application.Models.DTO.Events;
+using EventManager.Application.Repositories;
 using EventManager.Application.Services.Interfaces;
 using EventManager.Domain.Models;
-using EventManager.Domain.Repositories;
 
 namespace EventManager.Application.Services;
 
@@ -43,7 +43,7 @@ public class EventService(
         await using (await eventLock.LockAsync(cancellationToken))
         {
             var existedEvent = await GetDomainAsync(eventDto.Id, cancellationToken);
-            existedEvent.Update(eventDto, dateTimeProvider.Now);
+            existedEvent.Update(eventDto.Title, eventDto.Description, eventDto.StartAt, eventDto.EndAt, dateTimeProvider.Now);
             await eventRepository.SaveChangesAsync(cancellationToken);
         }
     }

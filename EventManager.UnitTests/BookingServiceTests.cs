@@ -1,10 +1,9 @@
 ﻿using EventManager.Application.Constants;
 using EventManager.Application.Models.DTO.Booking;
-using EventManager.Application.Models.Exceptions;
 using EventManager.Application.Services.Interfaces;
-using EventManager.DataAccess.Models.Exceptions;
 using EventManager.Domain.Enums;
 using EventManager.Domain.Models;
+using EventManager.Domain.Models.Exceptions;
 using EventManager.UnitTests.Fixtures;
 using Microsoft.Extensions.DependencyInjection;
 using Moq;
@@ -19,7 +18,7 @@ public class BookingServiceTests(BookingServiceFixture fixture) : IClassFixture<
     private IEventService EventService => fixture.CreateEventService();
     private static Event[] TestEvents => BaseFixture.TestEvents;
     private static Booking[] TestBookings => BaseFixture.TestBookings;
-    
+
     [Fact]
     public async Task Create_ExistedEvent_ReturnsPending()
     {
@@ -179,7 +178,8 @@ public class BookingServiceTests(BookingServiceFixture fixture) : IClassFixture<
         var serviceProvider = fixture.CreateServiceProvider();
         var eventService = serviceProvider.GetRequiredService<IEventService>();
         var tasks = Enumerable.Range(0, @event.AvailableSeats)
-            .Select(t => Task.Run(async () => {
+            .Select(t => Task.Run(async () =>
+            {
                 using var scope = serviceProvider.CreateScope();
                 var bookingService = scope.ServiceProvider.GetRequiredService<IBookingService>();
                 createdBookings.Add(await bookingService.CreateAsync(eventId));
@@ -208,7 +208,8 @@ public class BookingServiceTests(BookingServiceFixture fixture) : IClassFixture<
         var serviceProvider = fixture.CreateServiceProvider();
         var eventService = serviceProvider.GetRequiredService<IEventService>();
         var tasks = Enumerable.Range(0, availableSeats + overbookingCount)
-            .Select(t => Task.Run(async () => {
+            .Select(t => Task.Run(async () =>
+            {
                 try
                 {
                     using var scope = serviceProvider.CreateScope();

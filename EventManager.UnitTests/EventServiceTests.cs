@@ -1,8 +1,8 @@
-﻿using EventManager.Application.Models.DTO.Events;
+﻿using EventManager.Application.Constants;
+using EventManager.Application.Models.DTO.Events;
 using EventManager.Application.Services.Interfaces;
-using EventManager.DataAccess.Models.Exceptions;
-using EventManager.Domain.Constants;
 using EventManager.Domain.Models;
+using EventManager.Domain.Models.Exceptions;
 using EventManager.UnitTests.Fixtures;
 using Moq;
 using System.Collections;
@@ -202,7 +202,7 @@ public class EventServiceTests(EventServiceFixture fixture) : IClassFixture<Even
         // Assert
         Assert.Equal(expectedCount, result.Results.Length);
         Assert.Equal(expectedTotalCount, result.TotalCount);
-        
+
         if (startAtFilter.HasValue)
         {
             Assert.All(result.Results, r => Assert.True(r.StartAt >= startAtFilter.Value));

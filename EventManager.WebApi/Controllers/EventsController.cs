@@ -1,8 +1,8 @@
 ﻿using EventManager.Application.Models.DTO;
 using EventManager.Application.Models.DTO.Booking;
 using EventManager.Application.Models.DTO.Events;
-using EventManager.Application.Models.Exceptions;
 using EventManager.Application.Services.Interfaces;
+using EventManager.Domain.Models.Exceptions;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EventManager.WebApi.Controllers;
@@ -35,7 +35,7 @@ public class EventsController(IEventService eventService, IBookingService bookin
     [HttpGet]
     [Produces("application/json")]
     [ProducesResponseType(typeof(PaginatedResultDto<EventDto>), StatusCodes.Status200OK)]
-    public async Task<IActionResult> GetList([FromQuery]EventsRequestDto request, CancellationToken cancellationToken)
+    public async Task<IActionResult> GetList([FromQuery] EventsRequestDto request, CancellationToken cancellationToken)
     {
         return Ok(await eventService.GetListAsync(request, cancellationToken));
     }

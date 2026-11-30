@@ -1,10 +1,10 @@
 ﻿using EventManager.Application.Services;
 using EventManager.Application.Services.Interfaces;
-using EventManager.DataAccess.DbContexts;
-using EventManager.DataAccess.Repositories;
 using EventManager.Domain.Models;
+using EventManager.Infrastructure.DbContexts;
+using EventManager.Infrastructure.Queues;
+using EventManager.Infrastructure.Repositories;
 using Microsoft.Extensions.DependencyInjection;
-using System.Threading.Channels;
 
 namespace EventManager.UnitTests.Fixtures;
 
@@ -17,7 +17,7 @@ public class BookingServiceFixture : EventServiceFixture
     {
         return new BookingService(
             new BookingRepository(context ?? CreateAppDbContext()),
-            bookingQueue ?? new InMemoryQueue<Booking>(Channel.CreateUnbounded<Booking>()),
+            bookingQueue ?? new InMemoryQueue<Booking>(),
             new SemaphoreLockProvider<Event>(),
             eventService ?? CreateEventService(),
             DateTimeProvider);
@@ -26,12 +26,10 @@ public class BookingServiceFixture : EventServiceFixture
     public override IServiceProvider CreateServiceProvider()
     {
         var services = new ServiceCollection();
-        var bookingChannel = Channel.CreateUnbounded<Booking>();
-        var bookingQueue = new InMemoryQueue<Booking>(bookingChannel);
+        var bookingQueue = new InMemoryQueue<Booking>();
         var context = CreateAppDbContext();
         var eventService = CreateEventService(context);
         var bookingService = CreateBookingService(eventService, bookingQueue, context);
-        services.AddSingleton(_ => bookingChannel);
         services.AddSingleton(_ => bookingQueue);
         services.AddScoped(_ => context);
         services.AddScoped(_ => eventService);

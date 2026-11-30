@@ -1,6 +1,6 @@
-﻿using EventManager.DataAccess.DbContexts;
-using EventManager.DataAccess.Models.Exceptions;
-using EventManager.Domain.Repositories;
+﻿using EventManager.Application.Repositories;
+using EventManager.Domain.Models.Exceptions;
+using EventManager.Infrastructure.DbContexts;
 using EventManager.IntegrationTests.Factories;
 using EventManager.IntegrationTests.Fixtures;
 using EventManager.IntegrationTests.TestData;
@@ -92,7 +92,7 @@ public class BookingRepositoryTests(PostgreSqlContainerFixture fixture) : Postgr
 
         // Act
         var booking = await repository.GetAsync(existedBooking.Id, withEvent: true);
-        
+
         // Assert
         Assert.NotNull(booking);
         Assert.Equal(existedBooking.Id, booking.Id);

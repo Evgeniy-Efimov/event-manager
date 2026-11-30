@@ -1,6 +1,6 @@
-﻿using EventManager.Application.Models.DTO.Events;
-using EventManager.Domain.Constants;
-using EventManager.Domain.Models.Queries;
+﻿using EventManager.Application.Constants;
+using EventManager.Application.Models.DTO.Events;
+using EventManager.Application.Models.Queries;
 
 namespace EventManager.Application.Extensions.Mapping.Events;
 

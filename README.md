@@ -250,10 +250,13 @@ GET http://localhost:5226/api/bookings/d4bbbd9f-80b6-42bf-9c3b-b23cea931709
 
 | Примитив                                       | Где используется              | Назначение                                           |
 | ---------------------------------------------- | ----------------------------- | ---------------------------------------------------- |
-| ConcurrentDictionary<Guid, TEntity>            | InMemoryRepository<TEntity>   | Безопасное чтение и запись из разных потоков         |
 | SemaphoreSlim(1, 1)                            | BookingService + EventService | Изменение счетчика мест, обновление мероприятия      |
 | Channel<TEntity>                               | InMemoryQueue<TEntity>        | Потокобезопасная очередь ожидающих бронирований      |
 | Parallel.ForEachAsync + MaxDegreeOfParallelism | BookingBackgroundService      | Ограничение степени параллелизма при обработке пачки |
+
+Хранение сущностей реализовано через EF Core  
+DbContext не является потокобезопасным, поэтому используется scoped регистрация  
+Фоновый сервис создает отдельный scope для каждой итерации
 
 ### Работа с бронированием мероприятий
 
@@ -373,9 +376,21 @@ POST http://localhost:5226/api/events/1b2c3d4e-5f60-4a7b-8c9d-0e1f2a3b4c5d/book
 
 ### Структура проекта
 
-- **EventManager.Domain**: доменные модели бизнес-логики
-- **EventManager.Application**: бизнес-логика, DTO модели, маппинг
-- **EventManager.WebApi**: HTTP контроллеры, обработка ошибок в запросах
+- **EventManager.Domain**  
+  Доменные сущности и доменные исключения  
+  **Зависимости:** отсутствуют
+
+- **EventManager.Application**  
+  Use cases, сервисы, интерфейсы портов (репозитории) и DTO модели  
+  **Зависимости:** Domain
+
+- **EventManager.Infrastructure**  
+  Реализации портов (репозитории), `DbContext`, миграции  
+  **Зависимости:** Application, Domain
+
+- **EventManager.WebApi**  
+  Контроллеры, HTTP-маппинг, регистрация зависимостей  
+  **Зависимости:** Application, Infrastructure
 
 ## Запуск сервиса
 
@@ -411,13 +426,13 @@ cd EventManager
 Создать Initial миграцию:
 
 ```bash
-dotnet ef migrations add InitialCreate --project EventManager.DataAccess --startup-project EventManager.WebApi
+dotnet ef migrations add InitialCreate --project EventManager.Infrastructure --startup-project EventManager.WebApi
 ```
 
 Удалить последнюю миграцию:
 
 ```bash
-dotnet ef migrations remove --project EventManager.DataAccess --startup-project EventManager.WebApi
+dotnet ef migrations remove --project EventManager.Infrastructure --startup-project EventManager.WebApi
 ```
 
 ##### Применение миграций
@@ -426,7 +441,7 @@ dotnet ef migrations remove --project EventManager.DataAccess --startup-project 
 В других окружениях миграции необходимо применять вручную:
 
 ```bash
-dotnet ef database update --project EventManager.DataAccess --startup-project EventManager.WebApi
+dotnet ef database update --project EventManager.Infrastructure --startup-project EventManager.WebApi
 ```
 
 #### 3. Запуск API
