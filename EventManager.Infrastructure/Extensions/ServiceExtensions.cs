@@ -1,6 +1,9 @@
 ﻿using EventManager.Application.Repositories;
+using EventManager.Application.Services.Interfaces;
+using EventManager.Domain.Models;
 using EventManager.Infrastructure.BackgroundServices;
 using EventManager.Infrastructure.DbContexts;
+using EventManager.Infrastructure.Queues;
 using EventManager.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -16,8 +19,11 @@ public static class ServiceExtensions
             .AddDbContext<AppDbContext>(options => options
                 .ConfigureDatabase(configuration.GetConnectionString("Default")
                     ?? throw new InvalidOperationException("Connection string 'Default' not found")))
+
             .AddScoped<IEventRepository, EventRepository>()
             .AddScoped<IBookingRepository, BookingRepository>()
+
+            .AddInMemoryQueue<Booking>()
 
             .AddHostedService<BookingBackgroundService>();
     }
@@ -27,5 +33,11 @@ public static class ServiceExtensions
         return options
             .UseNpgsql(connectionString)
             .UseSnakeCaseNamingConvention();
+    }
+
+    private static IServiceCollection AddInMemoryQueue<TEntity>(this IServiceCollection services) where TEntity : BaseEntity
+    {
+        return services
+            .AddSingleton<IQueue<TEntity>, InMemoryQueue<TEntity>>();
     }
 }

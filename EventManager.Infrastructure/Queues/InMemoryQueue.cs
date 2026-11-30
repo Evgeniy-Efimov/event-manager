@@ -2,21 +2,23 @@
 using EventManager.Domain.Models;
 using System.Threading.Channels;
 
-namespace EventManager.Application.Services;
+namespace EventManager.Infrastructure.Queues;
 
-public class InMemoryQueue<TEntity>(Channel<TEntity> channel) : IQueue<TEntity> where TEntity : BaseEntity
+public class InMemoryQueue<TEntity>() : IQueue<TEntity> where TEntity : BaseEntity
 {
+    private readonly Channel<TEntity> _channel = Channel.CreateUnbounded<TEntity>();
+
     public ValueTask EnqueueAsync(TEntity entity, CancellationToken cancellationToken = default)
-        => channel.Writer.WriteAsync(entity, cancellationToken);
+        => _channel.Writer.WriteAsync(entity, cancellationToken);
 
     public IAsyncEnumerable<TEntity> ReadAllAsync(CancellationToken cancellationToken = default)
-        => channel.Reader.ReadAllAsync(cancellationToken);
+        => _channel.Reader.ReadAllAsync(cancellationToken);
 
     public ValueTask<TEntity?> ReadAsync(CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
 
-        return channel.Reader.TryRead(out var entity)
+        return _channel.Reader.TryRead(out var entity)
             ? ValueTask.FromResult<TEntity?>(entity)
             : ValueTask.FromResult<TEntity?>(null);
     }
