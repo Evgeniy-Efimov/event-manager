@@ -1,4 +1,4 @@
-﻿namespace EventManager.Application.Constants;
+﻿namespace EventManager.Infrastructure.Constants;
 
 public static class BookingBackgroundServiceConstants
 {

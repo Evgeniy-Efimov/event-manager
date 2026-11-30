@@ -1,5 +1,4 @@
-﻿using EventManager.Application.BackgroundServices;
-using EventManager.Application.Services;
+﻿using EventManager.Application.Services;
 using EventManager.Application.Services.Interfaces;
 using EventManager.Domain.Models;
 using Microsoft.Extensions.DependencyInjection;
@@ -18,9 +17,7 @@ public static class ServiceExtensions
             .AddSingleton<ILockProvider<Event>, SemaphoreLockProvider<Event>>()
 
             .AddScoped<IEventService, EventService>()
-            .AddScoped<IBookingService, BookingService>()
-
-            .AddHostedService<BookingBackgroundService>();
+            .AddScoped<IBookingService, BookingService>();
     }
 
     private static IServiceCollection AddInMemoryQueue<TEntity>(this IServiceCollection services) where TEntity : BaseEntity

@@ -1,4 +1,5 @@
 ﻿using EventManager.Application.Repositories;
+using EventManager.Infrastructure.BackgroundServices;
 using EventManager.Infrastructure.DbContexts;
 using EventManager.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -16,7 +17,9 @@ public static class ServiceExtensions
                 .ConfigureDatabase(configuration.GetConnectionString("Default")
                     ?? throw new InvalidOperationException("Connection string 'Default' not found")))
             .AddScoped<IEventRepository, EventRepository>()
-            .AddScoped<IBookingRepository, BookingRepository>();
+            .AddScoped<IBookingRepository, BookingRepository>()
+
+            .AddHostedService<BookingBackgroundService>();
     }
 
     public static DbContextOptionsBuilder ConfigureDatabase(this DbContextOptionsBuilder options, string connectionString)

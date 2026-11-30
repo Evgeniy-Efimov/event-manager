@@ -1,11 +1,11 @@
-﻿using EventManager.Application.Constants;
-using EventManager.Application.Services.Interfaces;
+﻿using EventManager.Application.Services.Interfaces;
 using EventManager.Domain.Models;
+using EventManager.Infrastructure.Constants;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
-namespace EventManager.Application.BackgroundServices;
+namespace EventManager.Infrastructure.BackgroundServices;
 
 public class BookingBackgroundService(
     ILogger<BookingBackgroundService> logger,
@@ -98,7 +98,7 @@ public class BookingBackgroundService(
         }
         catch (Exception ex)
         {
-            logger.LogError(ex,"Failed to reject Booking '{BookingId}' after processing error", bookingId);
+            logger.LogError(ex, "Failed to reject Booking '{BookingId}' after processing error", bookingId);
         }
     }
 }
