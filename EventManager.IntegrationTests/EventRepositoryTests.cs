@@ -15,7 +15,7 @@ namespace EventManager.IntegrationTests;
 public class EventRepositoryTests(PostgreSqlContainerFixture fixture) : PostgreSqlTestBase(fixture)
 {
     private static IEventRepository CreateEventRepository(AppDbContext context) => ServiceFactory.CreateEventRepository(context);
-    
+
     [Fact]
     public async Task Create_NewEvent_Success()
     {
@@ -249,7 +249,7 @@ public class EventRepositoryTests(PostgreSqlContainerFixture fixture) : PostgreS
                     .ToArray(),
                 existedEvents.Count(e => e.Title.Contains(upperTitleFilter, StringComparison.OrdinalIgnoreCase))
             };
-            
+
             var fromFilter = now.AddDays(50);
 
             yield return new object[]

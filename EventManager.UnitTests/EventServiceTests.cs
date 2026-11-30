@@ -202,7 +202,7 @@ public class EventServiceTests(EventServiceFixture fixture) : IClassFixture<Even
         // Assert
         Assert.Equal(expectedCount, result.Results.Length);
         Assert.Equal(expectedTotalCount, result.TotalCount);
-        
+
         if (startAtFilter.HasValue)
         {
             Assert.All(result.Results, r => Assert.True(r.StartAt >= startAtFilter.Value));

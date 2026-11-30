@@ -95,7 +95,7 @@ public class BookingService(
             throw new ValidationException($"Can't process booking in status '{booking.Status}'");
 
         process(booking);
-        
+
         return booking;
     }
 }

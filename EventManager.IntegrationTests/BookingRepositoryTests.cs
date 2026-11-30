@@ -92,7 +92,7 @@ public class BookingRepositoryTests(PostgreSqlContainerFixture fixture) : Postgr
 
         // Act
         var booking = await repository.GetAsync(existedBooking.Id, withEvent: true);
-        
+
         // Assert
         Assert.NotNull(booking);
         Assert.Equal(existedBooking.Id, booking.Id);
