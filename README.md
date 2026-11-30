@@ -250,10 +250,13 @@ GET http://localhost:5226/api/bookings/d4bbbd9f-80b6-42bf-9c3b-b23cea931709
 
 | Примитив                                       | Где используется              | Назначение                                           |
 | ---------------------------------------------- | ----------------------------- | ---------------------------------------------------- |
-| ConcurrentDictionary<Guid, TEntity>            | InMemoryRepository<TEntity>   | Безопасное чтение и запись из разных потоков         |
 | SemaphoreSlim(1, 1)                            | BookingService + EventService | Изменение счетчика мест, обновление мероприятия      |
 | Channel<TEntity>                               | InMemoryQueue<TEntity>        | Потокобезопасная очередь ожидающих бронирований      |
 | Parallel.ForEachAsync + MaxDegreeOfParallelism | BookingBackgroundService      | Ограничение степени параллелизма при обработке пачки |
+
+Хранение сущностей реализовано через EF Core  
+DbContext не является потокобезопасным, поэтому используется scoped регистрация  
+Фоновый сервис создает отдельный scope для каждой итерации
 
 ### Работа с бронированием мероприятий
 
