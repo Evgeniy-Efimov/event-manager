@@ -134,13 +134,15 @@ public class EventRepositoryTests(PostgreSqlContainerFixture fixture) : PostgreS
         // Arrange
         using var arrangeContext = CreateDbContext();
         var existedEvent = EventDataBuilder.CreateEvent();
+        var user = UserDataBuilder.CreateUser();
         var existedBookings = new List<Booking>()
         {
-            BookingDataBuilder.CreateBooking(eventId: existedEvent.Id),
-            BookingDataBuilder.CreateBooking(eventId: existedEvent.Id),
-            BookingDataBuilder.CreateBooking(eventId: existedEvent.Id)
+            BookingDataBuilder.CreateBooking(eventId: existedEvent.Id, userId: user.Id),
+            BookingDataBuilder.CreateBooking(eventId: existedEvent.Id, userId: user.Id),
+            BookingDataBuilder.CreateBooking(eventId: existedEvent.Id, userId: user.Id)
         };
         await arrangeContext.Events.AddAsync(existedEvent);
+        await arrangeContext.Users.AddAsync(user);
         await arrangeContext.Bookings.AddRangeAsync(existedBookings);
         await arrangeContext.SaveChangesAsync();
         using var repositoryContext = CreateDbContext();

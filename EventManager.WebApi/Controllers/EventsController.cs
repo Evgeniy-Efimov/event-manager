@@ -7,9 +7,11 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace EventManager.WebApi.Controllers;
 
-[ApiController]
 [Route("api/[controller]")]
-public class EventsController(IEventService eventService, IBookingService bookingService) : ControllerBase
+public class EventsController(
+    IEventService eventService,
+    IBookingService bookingService,
+    IHttpContextAccessor httpContextAccessor) : BaseController(httpContextAccessor)
 {
     /// <summary>
     /// Get event by ID
@@ -111,7 +113,7 @@ public class EventsController(IEventService eventService, IBookingService bookin
     [ProducesResponseType(StatusCodes.Status409Conflict)]
     public async Task<IActionResult> CreateBooking(Guid id, CancellationToken cancellationToken)
     {
-        var created = await bookingService.CreateAsync(id, cancellationToken);
+        var created = await bookingService.CreateAsync(id, GetUser(), cancellationToken);
         Response.Headers.Location = Url.Action(
             nameof(BookingsController.GetById),
             "Bookings",

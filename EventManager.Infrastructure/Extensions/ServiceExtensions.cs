@@ -24,6 +24,7 @@ public static class ServiceExtensions
 
             .AddScoped<IEventRepository, EventRepository>()
             .AddScoped<IBookingRepository, BookingRepository>()
+            .AddScoped<IUserRepository, UserRepository>()
             .AddInMemoryQueue<Booking>()
 
             .Configure<JwtTokenSettings>(configuration.GetSection(JwtTokenSettings.SectionName))

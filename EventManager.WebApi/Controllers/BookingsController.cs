@@ -4,9 +4,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace EventManager.WebApi.Controllers;
 
-[ApiController]
 [Route("api/[controller]")]
-public class BookingsController(IBookingService bookingService) : ControllerBase
+public class BookingsController(IBookingService bookingService, IHttpContextAccessor httpContextAccessor) : BaseController(httpContextAccessor)
 {
     /// <summary>
     /// Get booking by ID

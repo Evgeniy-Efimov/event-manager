@@ -9,23 +9,16 @@ using System.Text;
 
 namespace EventManager.Infrastructure.Services;
 
-public class JwtTokenService : IJwtTokenService
+public class JwtTokenService(IDateTimeProvider dateTimeProvider, IOptions<JwtTokenSettings> jwtTokenSettings) : IJwtTokenService
 {
-    private readonly IDateTimeProvider _dateTimeProvider;
-    private readonly JwtTokenSettings _jwtTokenSettings;
-
-    public JwtTokenService(IDateTimeProvider dateTimeProvider,
-        IOptions<JwtTokenSettings> jwtTokenSettings)
-    {
-        _dateTimeProvider = dateTimeProvider;
-        _jwtTokenSettings = jwtTokenSettings.Value;
-    }
+    private readonly JwtTokenSettings _jwtTokenSettings = jwtTokenSettings.Value;
 
     public string GenerateToken(User user)
     {
         var claims = new List<Claim>
         {
-            new(ClaimTypes.NameIdentifier, user.Login),
+            new(ClaimTypes.NameIdentifier, user.Id.ToString()),
+            new(ClaimTypes.Name, user.Login),
             new(ClaimTypes.Role, user.Role.ToString())
         };
 
@@ -36,7 +29,7 @@ public class JwtTokenService : IJwtTokenService
             issuer: _jwtTokenSettings.Issuer,
             audience: _jwtTokenSettings.Audience,
             claims: claims,
-            expires: _dateTimeProvider.Now.AddMinutes(_jwtTokenSettings.ExpiresInMinutes),
+            expires: dateTimeProvider.Now.AddMinutes(_jwtTokenSettings.ExpiresInMinutes),
             signingCredentials: credentials
         );
 

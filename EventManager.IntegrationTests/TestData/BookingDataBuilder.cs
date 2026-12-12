@@ -7,6 +7,7 @@ public static class BookingDataBuilder
 {
     public static Booking CreateBooking(
         Guid eventId,
+        Guid userId,
         Guid? id = null,
         BookingStatus? status = null,
         DateTime? processedAt = null)
@@ -14,6 +15,7 @@ public static class BookingDataBuilder
         return new Booking(
             eventId: eventId,
             id: id,
+            userId: userId,
             status: status ?? BookingStatus.Confirmed,
             processedAt: processedAt ?? DateTime.UtcNow);
     }

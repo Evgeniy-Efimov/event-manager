@@ -4,6 +4,7 @@ using EventManager.Domain.Models;
 using EventManager.Infrastructure.DbContexts;
 using Microsoft.EntityFrameworkCore;
 using Moq;
+using System.Security.Claims;
 
 namespace EventManager.UnitTests.Fixtures;
 
@@ -29,12 +30,73 @@ public abstract class BaseFixture
             .UseInMemoryDatabase(Guid.NewGuid().ToString())
             .Options);
         context.Database.EnsureCreated();
+        context.Users.AddRange(TestUsers);
         context.Events.AddRange(TestEvents);
         context.Bookings.AddRange(TestBookings);
         context.SaveChanges();
 
         return context;
     }
+
+    public static ClaimsPrincipal CreateClaimsPrincipal(string userId, string login, string role)
+    {
+        var claims = new List<Claim>
+        {
+            new(ClaimTypes.NameIdentifier, userId),
+            new(ClaimTypes.Name, login),
+            new(ClaimTypes.Role, role)
+        };
+        var identity = new ClaimsIdentity(claims, authenticationType: "Test");
+
+        return new ClaimsPrincipal(identity);
+    }
+
+    public static readonly Guid AdminId = Guid.Parse("236665e2-800e-40d4-8589-2c6db6fee382");
+    public const string AdminPassword = "adminpassword";
+    public static readonly Guid UserId = Guid.Parse("8ce92d91-2ab5-4c83-a2ec-1132ef3b12d5");
+    public const string UserPassword = "userpassword";
+
+    public static User CreateUser()
+    {
+        return new User(
+            "user",
+            UserRole.User,
+            "616104ebd93e67ae20bac90c86483da3cae1ee5b1c1483f739372a88ff1e79f9",
+            createdAt: Today,
+            updatedAt: Today,
+            id: UserId);
+    }
+
+    public static User CreateAdmin()
+    {
+        return new User(
+            "admin",
+            UserRole.Admin,
+            "749f09bade8aca755660eeb17792da880218d4fbdc4e25fbec279d7fe9f65d70",
+            createdAt: Today,
+            updatedAt: Today,
+            id: AdminId);
+    }
+
+    public static ClaimsPrincipal CreateUserClaimsPrincipal()
+    {
+        var user = CreateUser();
+
+        return CreateClaimsPrincipal(user.Id.ToString(), user.Login, user.Role.ToString());
+    }
+
+    public static ClaimsPrincipal CreateAdminClaimsPrincipal()
+    {
+        var admin = CreateAdmin();
+
+        return CreateClaimsPrincipal(admin.Id.ToString(), admin.Login, admin.Role.ToString());
+    }
+
+    public static User[] TestUsers =>
+    [
+        CreateUser(),
+        CreateAdmin()
+    ];
 
     public static Event[] TestEvents =>
     [
@@ -63,7 +125,7 @@ public abstract class BaseFixture
             "Meditation and exercises",
             startAt: Today.AddDays(7),
             endAt: Today.AddDays(7).AddHours(1),
-            totalSeats: 30,
+            totalSeats: 15,
             createdAt: Today.AddDays(7).AddDays(-10),
             updatedAt: Today.AddDays(7).AddDays(-3),
             id: Guid.Parse("c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f")
@@ -200,6 +262,7 @@ public abstract class BaseFixture
             processedAt: null,
             createdAt: Today,
             updatedAt: Today,
+            userId: UserId,
             id: Guid.Parse("3f8a1c2e-9b4d-4e6a-8f1b-2c7d5e9a0b3f")
         ),
         new (
@@ -208,6 +271,7 @@ public abstract class BaseFixture
             processedAt: null,
             createdAt: Today.AddDays(-1),
             updatedAt: Today.AddDays(-1),
+            userId: UserId,
             id: Guid.Parse("7b2e9d4a-1c5f-4a8b-9e3d-6f0a2b7c4d18")
         ),
         new (
@@ -216,6 +280,7 @@ public abstract class BaseFixture
             processedAt: null,
             createdAt: Today.AddDays(-7),
             updatedAt: Today.AddDays(-6),
+            userId: UserId,
             id: Guid.Parse("c4d8f1a6-3e7b-4c2d-8a5f-1b9e6d3c7a20")
         ),
         new (
@@ -224,6 +289,7 @@ public abstract class BaseFixture
             processedAt: Today.AddDays(-2),
             createdAt: Today.AddDays(-5),
             updatedAt: Today.AddDays(-2),
+            userId: UserId,
             id: Guid.Parse("9a6c3e8b-5d1f-4b7a-2c9e-4f8b1d6a3c57")
         ),
         new (
@@ -232,6 +298,7 @@ public abstract class BaseFixture
             processedAt: Today.AddHours(-3),
             createdAt: Today.AddDays(-1),
             updatedAt: Today.AddHours(-3),
+            userId: UserId,
             id: Guid.Parse("1e5b9d2c-7a4f-4e8b-3d6c-9f2a5b8d1e74")
         ),
         new (
@@ -240,6 +307,7 @@ public abstract class BaseFixture
             processedAt: Today.AddDays(-10),
             createdAt: Today.AddDays(-15),
             updatedAt: Today.AddDays(-10),
+            userId: UserId,
             id: Guid.Parse("6d3f8a1e-2c9b-4a5d-7e1f-3b8c6a9d2f45")
         ),
         new (
@@ -248,6 +316,7 @@ public abstract class BaseFixture
             processedAt: Today.AddHours(-6),
             createdAt: Today.AddDays(-2),
             updatedAt: Today.AddHours(-6),
+            userId: UserId,
             id: Guid.Parse("b7c2e5a9-4f1d-4b8e-6a3c-8d1f5b9e2a67")
         ),
         new (
@@ -256,6 +325,7 @@ public abstract class BaseFixture
             processedAt: Today.AddMinutes(-45),
             createdAt: Today.AddHours(-2),
             updatedAt: Today.AddMinutes(-45),
+            userId: UserId,
             id: Guid.Parse("2f9a4c7e-8b3d-4e1a-5c6f-7d2b9a4e8c31")
         ),
         new (
@@ -264,6 +334,7 @@ public abstract class BaseFixture
             processedAt: Today.AddDays(-59),
             createdAt: Today.AddDays(-60),
             updatedAt: Today.AddDays(-59),
+            userId: UserId,
             id: Guid.Parse("8e1d6b3f-5a9c-4d2e-7b4a-1c8f3e6d9b52")
         ),
         new (
@@ -272,6 +343,7 @@ public abstract class BaseFixture
             processedAt: null,
             createdAt: Today.AddMinutes(-30),
             updatedAt: Today.AddMinutes(-30),
+            userId: UserId,
             id: Guid.Parse("4c7f2a9e-6d1b-4e8a-3f5c-9b2e7d1a4f83")
         )
     ];

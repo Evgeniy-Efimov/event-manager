@@ -1,4 +1,5 @@
 ﻿using EventManager.Application.Constants;
+using EventManager.Application.Extensions;
 using EventManager.Application.Extensions.Mapping.Booking;
 using EventManager.Application.Extensions.Mapping.Events;
 using EventManager.Application.Models.DTO.Booking;
@@ -7,11 +8,13 @@ using EventManager.Application.Services.Interfaces;
 using EventManager.Domain.Enums;
 using EventManager.Domain.Models;
 using EventManager.Domain.Models.Exceptions;
+using System.Security.Claims;
 
 namespace EventManager.Application.Services;
 
 public class BookingService(
     IBookingRepository bookingRepository,
+    IUserRepository userRepository,
     IQueue<Booking> queue,
     ILockProvider<Event> eventLock,
     IEventService eventService,
@@ -46,16 +49,25 @@ public class BookingService(
         return batch;
     }
 
-    public async Task<BookingDto> CreateAsync(Guid eventId, CancellationToken cancellationToken = default)
+    public async Task<BookingDto> CreateAsync(Guid eventId, ClaimsPrincipal claimsPrincipal, CancellationToken cancellationToken = default)
     {
-        var booking = new Booking(eventId, BookingStatus.Pending, createdAt: dateTimeProvider.Now);
+        var userId = claimsPrincipal.GetId();
+        var booking = new Booking(eventId, BookingStatus.Pending, userId, createdAt: dateTimeProvider.Now);
 
         await using (await eventLock.LockAsync(cancellationToken))
         {
             var @event = await eventService.GetDomainAsync(eventId, cancellationToken);
+            
+            if (dateTimeProvider.Now > @event.StartAt)
+                throw new StartedEventBookingException();
 
             if (!@event.TryReserveSeats())
                 throw new NoAvailableSeatsException();
+
+            var user = await userRepository.GetAsync(userId, withBookings: true, cancellationToken);
+
+            if (user.Bookings.Count(b => b.Status == BookingStatus.Confirmed || b.Status == BookingStatus.Pending) > BookingConstants.MaxBookingsPerUser)
+                throw new BookingLimitExceededException(BookingConstants.MaxBookingsPerUser);
 
             await bookingRepository.AddAsync(booking, cancellationToken);
             await queue.EnqueueAsync(booking, cancellationToken);
@@ -68,7 +80,7 @@ public class BookingService(
     public async Task<BookingDto> ConfirmAsync(Guid id, CancellationToken cancellationToken = default)
     {
         var booking = await GetDomainAsync(id, cancellationToken);
-        booking = Process(booking, (booking) => booking.Confirm(dateTimeProvider.Now));
+        booking = Process(booking, [BookingStatus.Pending], (booking) => booking.Confirm(dateTimeProvider.Now));
         await bookingRepository.SaveChangesAsync(cancellationToken);
 
         return booking.ToDto();
@@ -77,7 +89,7 @@ public class BookingService(
     public async Task<BookingDto> RejectAsync(Guid id, CancellationToken cancellationToken = default)
     {
         var booking = await GetDomainAsync(id, cancellationToken);
-        booking = Process(booking, (booking) => booking.Reject(dateTimeProvider.Now));
+        booking = Process(booking, [BookingStatus.Pending], (booking) => booking.Reject(dateTimeProvider.Now));
 
         await using (await eventLock.LockAsync(cancellationToken))
         {
@@ -89,9 +101,28 @@ public class BookingService(
         return booking.ToDto();
     }
 
-    private static Booking Process(Booking booking, Action<Booking> process)
+    public async Task<BookingDto> CancelAsync(Guid id, ClaimsPrincipal claimsPrincipal, CancellationToken cancellationToken = default)
     {
-        if (booking.Status != BookingStatus.Pending)
+        var booking = await GetDomainAsync(id, cancellationToken);
+        booking = Process(booking, [BookingStatus.Pending, BookingStatus.Confirmed], (booking) => booking.Cancel(dateTimeProvider.Now));
+
+        await using (await eventLock.LockAsync(cancellationToken))
+        {
+            var @event = await eventService.GetDomainAsync(booking.EventId, cancellationToken);
+
+            if (claimsPrincipal.GetRole() != UserRole.Admin && booking.UserId != claimsPrincipal.GetId())
+                throw new InsufficientPermissionsException();
+
+            @event.ReleaseSeats();
+            await bookingRepository.SaveChangesAsync(cancellationToken);
+        }
+
+        return booking.ToDto();
+    }
+
+    private static Booking Process(Booking booking, BookingStatus[] allowedStatuses, Action<Booking> process)
+    {
+        if (!allowedStatuses.Contains(booking.Status))
             throw new ValidationException($"Can't process booking in status '{booking.Status}'");
 
         process(booking);

@@ -16,6 +16,7 @@ public class Booking : BaseEntity
     public Booking(
         Guid eventId,
         BookingStatus status,
+        Guid userId,
         DateTime? processedAt = null,
         DateTime? createdAt = null,
         DateTime? updatedAt = null,
@@ -23,6 +24,7 @@ public class Booking : BaseEntity
     {
         EventId = eventId;
         Status = status;
+        UserId = userId;
         ProcessedAt = processedAt;
     }
 

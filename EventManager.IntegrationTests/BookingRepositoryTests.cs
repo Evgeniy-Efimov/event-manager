@@ -19,8 +19,10 @@ public class BookingRepositoryTests(PostgreSqlContainerFixture fixture) : Postgr
         using var arrangeContext = CreateDbContext();
         var existedEvent = EventDataBuilder.CreateEvent();
         arrangeContext.Events.Add(existedEvent);
+        var user = UserDataBuilder.CreateUser();
+        arrangeContext.Users.Add(user);
         await arrangeContext.SaveChangesAsync();
-        var newBooking = BookingDataBuilder.CreateBooking(eventId: existedEvent.Id);
+        var newBooking = BookingDataBuilder.CreateBooking(eventId: existedEvent.Id, userId: user.Id);
         using var repositoryContext = CreateDbContext();
         var repository = CreateBookingRepository(repositoryContext);
 
@@ -33,6 +35,7 @@ public class BookingRepositoryTests(PostgreSqlContainerFixture fixture) : Postgr
         var createdBooking = await assertContext.Bookings.FirstOrDefaultAsync(b => b.Id == newBooking.Id);
         Assert.NotNull(createdBooking);
         Assert.Equal(newBooking.EventId, createdBooking.EventId);
+        Assert.Equal(user.Id, createdBooking.UserId);
     }
 
     [Fact]
@@ -41,11 +44,13 @@ public class BookingRepositoryTests(PostgreSqlContainerFixture fixture) : Postgr
         // Arrange
         using var arrangeContext = CreateDbContext();
         var existedEvent = EventDataBuilder.CreateEvent();
-        var existedBooking = BookingDataBuilder.CreateBooking(eventId: existedEvent.Id);
+        var user = UserDataBuilder.CreateUser();
+        var existedBooking = BookingDataBuilder.CreateBooking(eventId: existedEvent.Id, userId: user.Id);
         arrangeContext.Events.Add(existedEvent);
+        arrangeContext.Users.Add(user);
         arrangeContext.Bookings.Add(existedBooking);
         await arrangeContext.SaveChangesAsync();
-        var newBooking = BookingDataBuilder.CreateBooking(id: existedBooking.Id, eventId: existedEvent.Id);
+        var newBooking = BookingDataBuilder.CreateBooking(id: existedBooking.Id, eventId: existedEvent.Id, userId: user.Id);
         using var repositoryContext = CreateDbContext();
         var repository = CreateBookingRepository(repositoryContext);
 
@@ -62,7 +67,11 @@ public class BookingRepositoryTests(PostgreSqlContainerFixture fixture) : Postgr
     public async Task Create_BookingForNotExistedEvent_ThrowsException()
     {
         // Arrange
-        var newBooking = BookingDataBuilder.CreateBooking(eventId: Guid.NewGuid());
+        using var arrangeContext = CreateDbContext();
+        var user = UserDataBuilder.CreateUser();
+        arrangeContext.Users.Add(user);
+        await arrangeContext.SaveChangesAsync();
+        var newBooking = BookingDataBuilder.CreateBooking(eventId: Guid.NewGuid(), userId: user.Id);
         using var repositoryContext = CreateDbContext();
         var repository = CreateBookingRepository(repositoryContext);
 
@@ -83,8 +92,10 @@ public class BookingRepositoryTests(PostgreSqlContainerFixture fixture) : Postgr
         // Arrange
         using var arrangeContext = CreateDbContext();
         var existedEvent = EventDataBuilder.CreateEvent();
-        var existedBooking = BookingDataBuilder.CreateBooking(eventId: existedEvent.Id);
+        var user = UserDataBuilder.CreateUser();
+        var existedBooking = BookingDataBuilder.CreateBooking(eventId: existedEvent.Id, userId: user.Id);
         arrangeContext.Events.Add(existedEvent);
+        arrangeContext.Users.Add(user);
         arrangeContext.Bookings.Add(existedBooking);
         await arrangeContext.SaveChangesAsync();
         using var repositoryContext = CreateDbContext();
@@ -124,9 +135,11 @@ public class BookingRepositoryTests(PostgreSqlContainerFixture fixture) : Postgr
         using var arrangeContext = CreateDbContext();
         var oldEvent = EventDataBuilder.CreateEvent();
         var newEvent = EventDataBuilder.CreateEvent();
+        var user = UserDataBuilder.CreateUser();
         var bookingId = Guid.NewGuid();
         arrangeContext.Events.AddRange([oldEvent, newEvent]);
-        arrangeContext.Bookings.Add(BookingDataBuilder.CreateBooking(id: bookingId, eventId: oldEvent.Id));
+        arrangeContext.Users.Add(user);
+        arrangeContext.Bookings.Add(BookingDataBuilder.CreateBooking(id: bookingId, eventId: oldEvent.Id, userId: user.Id));
         await arrangeContext.SaveChangesAsync();
         using var actContext = CreateDbContext();
         var repository = CreateBookingRepository(actContext);
