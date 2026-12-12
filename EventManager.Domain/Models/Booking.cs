@@ -26,14 +26,23 @@ public class Booking : BaseEntity
         ProcessedAt = processedAt;
     }
 
-    public void Confirm(DateTime processedAt) => ChangeStatus(processedAt, BookingStatus.Confirmed);
+    public void Confirm(DateTime updatedAt) => ChangeStatus(updatedAt, BookingStatus.Confirmed);
 
-    public void Reject(DateTime processedAt) => ChangeStatus(processedAt, BookingStatus.Rejected);
+    public void Reject(DateTime updatedAt) => ChangeStatus(updatedAt, BookingStatus.Rejected);
 
-    private void ChangeStatus(DateTime processedAt, BookingStatus status)
+    public void Cancel(DateTime updatedAt) => ChangeStatus(updatedAt, BookingStatus.Cancelled);
+
+    private void ChangeStatus(DateTime updatedAt, BookingStatus status)
     {
+        if (Status == status)
+            return;
+
         Status = status;
-        ProcessedAt = processedAt;
-        UpdatedAt = processedAt;
+        UpdatedAt = updatedAt;
+
+        if (status == BookingStatus.Confirmed || status == BookingStatus.Rejected)
+        {
+            ProcessedAt = updatedAt;
+        }
     }
 }

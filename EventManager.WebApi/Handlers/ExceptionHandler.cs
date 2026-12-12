@@ -27,10 +27,35 @@ public class ExceptionHandler(ILogger<ExceptionHandler> logger) : IExceptionHand
                 Detail = validationException.Message,
                 Instance = httpContext.Request.Path
             },
+            StartedEventBookingException startedEventBookingException => new ValidationProblemDetails
+            {
+                Status = StatusCodes.Status400BadRequest,
+                Title = "Validation failed",
+                Detail = startedEventBookingException.Message,
+                Instance = httpContext.Request.Path
+            },
             NoAvailableSeatsException noAvailableSeatsException => new ProblemDetails
             {
                 Status = StatusCodes.Status409Conflict,
                 Title = noAvailableSeatsException.Message,
+                Instance = httpContext.Request.Path
+            },
+            BookingLimitExceededException bookingLimitExceededException => new ProblemDetails
+            {
+                Status = StatusCodes.Status409Conflict,
+                Title = bookingLimitExceededException.Message,
+                Instance = httpContext.Request.Path
+            },
+            AuthenticationFailedException authenticationFailedException => new ValidationProblemDetails
+            {
+                Status = StatusCodes.Status401Unauthorized,
+                Detail = authenticationFailedException.Message,
+                Instance = httpContext.Request.Path
+            },
+            InsufficientPermissionsException insufficientPermissionsException => new ValidationProblemDetails
+            {
+                Status = StatusCodes.Status403Forbidden,
+                Detail = insufficientPermissionsException.Message,
                 Instance = httpContext.Request.Path
             },
             _ => new ProblemDetails
