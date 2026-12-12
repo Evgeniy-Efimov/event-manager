@@ -8,6 +8,8 @@ public class Booking : BaseEntity
     public Event Event { get; set; } = null!;
     public BookingStatus Status { get; private set; }
     public DateTime? ProcessedAt { get; private set; }
+    public Guid UserId { get; set; }
+    public User User { get; set; } = null!;
 
     private Booking() { }
 
