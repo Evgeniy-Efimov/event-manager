@@ -1,8 +1,8 @@
 using EventManager.Application.Extensions;
 using EventManager.Infrastructure.DbContexts;
 using EventManager.Infrastructure.Extensions;
-using EventManager.WebApi.Configuration;
 using EventManager.WebApi.Handlers;
+using EventManager.WebApi.Models.Configuration;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection;
 

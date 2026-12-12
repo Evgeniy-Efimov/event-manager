@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace EventManager.Infrastructure.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261212084549_UserEntity")]
+    [Migration("20261212120009_UserEntity")]
     partial class UserEntity
     {
         /// <inheritdoc />
@@ -147,6 +147,10 @@ namespace EventManager.Infrastructure.Migrations
 
                     b.HasKey("Id")
                         .HasName("pk_users");
+
+                    b.HasIndex("Login")
+                        .IsUnique()
+                        .HasDatabaseName("ix_users_login");
 
                     b.ToTable("users", (string)null);
                 });

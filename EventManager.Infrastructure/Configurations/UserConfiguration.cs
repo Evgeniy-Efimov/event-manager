@@ -14,7 +14,12 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
 
         builder
             .Property(e => e.Login)
-            .HasMaxLength(50);
+            .HasMaxLength(50)
+            .IsRequired();
+
+        builder
+            .HasIndex(e => e.Login)
+            .IsUnique();
 
         builder
             .Property(e => e.Role)

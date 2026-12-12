@@ -3,8 +3,10 @@ using EventManager.Application.Services.Interfaces;
 using EventManager.Domain.Models;
 using EventManager.Infrastructure.BackgroundServices;
 using EventManager.Infrastructure.DbContexts;
+using EventManager.Infrastructure.Models.Configuration;
 using EventManager.Infrastructure.Queues;
 using EventManager.Infrastructure.Repositories;
+using EventManager.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -22,8 +24,11 @@ public static class ServiceExtensions
 
             .AddScoped<IEventRepository, EventRepository>()
             .AddScoped<IBookingRepository, BookingRepository>()
-
             .AddInMemoryQueue<Booking>()
+
+            .Configure<JwtTokenSettings>(configuration.GetSection(JwtTokenSettings.SectionName))
+            .AddSingleton<IPasswordHashService, Sha256PasswordHashService>()
+            .AddSingleton<IJwtTokenService, JwtTokenService>()
 
             .AddHostedService<BookingBackgroundService>();
     }

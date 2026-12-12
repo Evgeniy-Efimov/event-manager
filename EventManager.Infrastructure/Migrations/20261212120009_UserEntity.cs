@@ -39,6 +39,12 @@ namespace EventManager.Infrastructure.Migrations
                 table: "bookings",
                 column: "user_id");
 
+            migrationBuilder.CreateIndex(
+                name: "ix_users_login",
+                table: "users",
+                column: "login",
+                unique: true);
+
             migrationBuilder.AddForeignKey(
                 name: "fk_bookings_users_user_id",
                 table: "bookings",
