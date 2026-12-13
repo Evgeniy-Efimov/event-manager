@@ -1,5 +1,5 @@
 ﻿using EventManager.Domain.Enums;
-using System.Security.Authentication;
+using EventManager.Domain.Models.Exceptions;
 using System.Security.Claims;
 
 namespace EventManager.Application.Extensions;
@@ -11,7 +11,7 @@ public static class ClaimsPrincipalExtensions
         var userId = claimsPrincipal.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
         if (string.IsNullOrEmpty(userId))
-            throw new AuthenticationException();
+            throw new AuthenticationFailedException();
 
         return Guid.Parse(userId);
     }
@@ -21,7 +21,7 @@ public static class ClaimsPrincipalExtensions
         var role = claimsPrincipal.FindFirst(ClaimTypes.Role)?.Value;
 
         if (string.IsNullOrEmpty(role))
-            throw new AuthenticationException();
+            throw new AuthenticationFailedException();
 
         return Enum.Parse<UserRole>(role);
     }

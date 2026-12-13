@@ -17,7 +17,6 @@ public class BookingServiceFixture : EventServiceFixture
     {
         return new BookingService(
             new BookingRepository(context ?? CreateAppDbContext()),
-            new UserRepository(context ?? CreateAppDbContext()),
             bookingQueue ?? new InMemoryQueue<Booking>(),
             new SemaphoreLockProvider<Event>(),
             eventService ?? CreateEventService(),

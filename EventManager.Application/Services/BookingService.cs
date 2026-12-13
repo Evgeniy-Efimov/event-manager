@@ -3,6 +3,7 @@ using EventManager.Application.Extensions;
 using EventManager.Application.Extensions.Mapping.Booking;
 using EventManager.Application.Extensions.Mapping.Events;
 using EventManager.Application.Models.DTO.Booking;
+using EventManager.Application.Models.Queries;
 using EventManager.Application.Repositories;
 using EventManager.Application.Services.Interfaces;
 using EventManager.Domain.Enums;
@@ -14,7 +15,6 @@ namespace EventManager.Application.Services;
 
 public class BookingService(
     IBookingRepository bookingRepository,
-    IUserRepository userRepository,
     IQueue<Booking> queue,
     ILockProvider<Event> eventLock,
     IEventService eventService,
@@ -64,9 +64,11 @@ public class BookingService(
             if (!@event.TryReserveSeats())
                 throw new NoAvailableSeatsException();
 
-            var user = await userRepository.GetAsync(userId, withBookings: true, cancellationToken);
+            var (activeBookingsCount, _, _, _) = await bookingRepository.GetListAsync(
+                new BookingsQuery(UserId: userId, Statuses: [BookingStatus.Confirmed, BookingStatus.Pending], EventStartAtAfter: dateTimeProvider.Now),
+                cancellationToken);
 
-            if (user.Bookings.Count(b => b.Status == BookingStatus.Confirmed || b.Status == BookingStatus.Pending) > BookingConstants.MaxBookingsPerUser)
+            if (activeBookingsCount > BookingConstants.MaxBookingsPerUser)
                 throw new BookingLimitExceededException(BookingConstants.MaxBookingsPerUser);
 
             await bookingRepository.AddAsync(booking, cancellationToken);

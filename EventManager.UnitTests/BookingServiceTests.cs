@@ -19,7 +19,8 @@ public class BookingServiceTests(BookingServiceFixture fixture) : IClassFixture<
     private IEventService EventService => fixture.CreateEventService();
     private static Event[] TestEvents => BaseFixture.TestEvents;
     private static Booking[] TestBookings => BaseFixture.TestBookings;
-    private static readonly ClaimsPrincipal UserClaimsPrincipal = BaseFixture.CreateUserClaimsPrincipal();
+    private static readonly ClaimsPrincipal UserClaimsPrincipal = BaseFixture.CreateClaimsPrincipal(BaseFixture.User);
+    private static readonly ClaimsPrincipal UserWithoutBookingsClaimsPrincipal = BaseFixture.CreateClaimsPrincipal(BaseFixture.UserWithoutBookings);
 
     [Fact]
     public async Task Create_ExistedEvent_ReturnsPending()
@@ -88,7 +89,7 @@ public class BookingServiceTests(BookingServiceFixture fixture) : IClassFixture<
         var createdBookings = new List<BookingDto>();
 
         for (var i = 0; i < bookingsCount; i++)
-            createdBookings.Add(await bookingService.CreateAsync(eventId, UserClaimsPrincipal));
+            createdBookings.Add(await bookingService.CreateAsync(eventId, UserWithoutBookingsClaimsPrincipal));
 
         // Act
         var results = await bookingService.GetPendingBookingsAsync();
@@ -103,7 +104,8 @@ public class BookingServiceTests(BookingServiceFixture fixture) : IClassFixture<
     public async Task Create_MultipleBooking_ReduceSeatsByOneUntilError()
     {
         // Arrange
-        var @event = TestEvents.First();
+        var eventId = Guid.Parse("c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f");
+        var @event = TestEvents.First(e => e.Id == eventId);
         var bookingsCount = @event.AvailableSeats;
         var eventService = EventService;
         var bookingService = fixture.CreateBookingService(eventService);
@@ -112,11 +114,12 @@ public class BookingServiceTests(BookingServiceFixture fixture) : IClassFixture<
         // Act
         for (var i = 0; i < bookingsCount; i++)
         {
-            await bookingService.CreateAsync(@event.Id, UserClaimsPrincipal);
+            await bookingService.CreateAsync(@event.Id, UserWithoutBookingsClaimsPrincipal);
             availableSeatsList.Add((await eventService.GetAsync(@event.Id)).AvailableSeats);
         }
 
-        var exception = await Assert.ThrowsAsync<NoAvailableSeatsException>(() => bookingService.CreateAsync(@event.Id, UserClaimsPrincipal));
+        var exception = await Assert.ThrowsAsync<NoAvailableSeatsException>(
+            () => bookingService.CreateAsync(@event.Id, UserWithoutBookingsClaimsPrincipal));
 
         // Assert
         Assert.NotNull(exception);
@@ -184,7 +187,7 @@ public class BookingServiceTests(BookingServiceFixture fixture) : IClassFixture<
             {
                 using var scope = serviceProvider.CreateScope();
                 var bookingService = scope.ServiceProvider.GetRequiredService<IBookingService>();
-                createdBookings.Add(await bookingService.CreateAsync(eventId, UserClaimsPrincipal));
+                createdBookings.Add(await bookingService.CreateAsync(eventId, UserWithoutBookingsClaimsPrincipal));
             }));
 
         // Act
@@ -216,7 +219,7 @@ public class BookingServiceTests(BookingServiceFixture fixture) : IClassFixture<
                 {
                     using var scope = serviceProvider.CreateScope();
                     var bookingService = scope.ServiceProvider.GetRequiredService<IBookingService>();
-                    createdBookings.Add(await bookingService.CreateAsync(eventId, UserClaimsPrincipal));
+                    createdBookings.Add(await bookingService.CreateAsync(eventId, UserWithoutBookingsClaimsPrincipal));
                 }
                 catch (Exception ex)
                 {
