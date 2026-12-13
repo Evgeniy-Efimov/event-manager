@@ -18,4 +18,25 @@ public class UserRepository(AppDbContext context) : IUserRepository
         return (await query.FirstOrDefaultAsync(u => u.Id == id, cancellationToken))
             ?? throw new NotFoundException($"User '{id}' not found");
     }
+
+    public async Task<User> GetAsync(string login, bool withBookings = false, CancellationToken cancellationToken = default)
+    {
+        var query = context.Users.AsQueryable();
+
+        if (withBookings)
+            query = query.Include(u => u.Bookings);
+
+        return (await query.FirstOrDefaultAsync(u => u.Login == login, cancellationToken))
+            ?? throw new NotFoundException($"User '{login}' not found");
+    }
+
+    public Task AddAsync(User user, CancellationToken cancellationToken = default)
+    {
+        return context.Users.AddAsync(user, cancellationToken).AsTask();
+    }
+
+    public Task SaveChangesAsync(CancellationToken cancellationToken = default)
+    {
+        return context.SaveChangesAsync(cancellationToken);
+    }
 }

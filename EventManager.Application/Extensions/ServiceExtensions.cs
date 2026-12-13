@@ -14,6 +14,7 @@ public static class ServiceExtensions
             .AddSingleton<ILockProvider<Event>, SemaphoreLockProvider<Event>>()
 
             .AddScoped<IEventService, EventService>()
-            .AddScoped<IBookingService, BookingService>();
+            .AddScoped<IBookingService, BookingService>()
+            .AddScoped<IUserService, UserService>();
     }
 }
