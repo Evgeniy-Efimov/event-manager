@@ -46,6 +46,12 @@ public class ExceptionHandler(ILogger<ExceptionHandler> logger) : IExceptionHand
                 Title = bookingLimitExceededException.Message,
                 Instance = httpContext.Request.Path
             },
+            UserAlreadyExistsException userAlreadyExistsException => new ProblemDetails
+            {
+                Status = StatusCodes.Status409Conflict,
+                Title = userAlreadyExistsException.Message,
+                Instance = httpContext.Request.Path
+            },
             AuthenticationFailedException authenticationFailedException => new ValidationProblemDetails
             {
                 Status = StatusCodes.Status401Unauthorized,

@@ -13,21 +13,11 @@ public class UserService(
     IJwtTokenService jwtTokenService,
     IPasswordHashService passwordHashService) : IUserService
 {
-    public Task<User> GetAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<string> CreateJwtTokenAsync(LoginDto loginDto, CancellationToken cancellationToken = default)
     {
-        return userRepository.GetAsync(id, cancellationToken: cancellationToken);
-    }
+        var user = await userRepository.GetAsync(loginDto.Login, allowNotFound: false, cancellationToken: cancellationToken);
 
-    public Task<User> GetAsync(string login, CancellationToken cancellationToken = default)
-    {
-        return userRepository.GetAsync(login, cancellationToken: cancellationToken);
-    }
-
-    public async Task<string> CreateJwtTokenAsync(string login, string password, CancellationToken cancellationToken = default)
-    {
-        var user = await GetAsync(login, cancellationToken: cancellationToken);
-
-        if (!passwordHashService.VerifyPassword(password, user.PasswordHash))
+        if (!passwordHashService.VerifyPassword(loginDto.Password, user!.PasswordHash))
             throw new AuthenticationFailedException();
 
         return jwtTokenService.GenerateToken(user);
@@ -35,6 +25,11 @@ public class UserService(
 
     public async Task<User> CreateAsync(CreateUserDto userDto, CancellationToken cancellationToken = default)
     {
+        var existedUser = await userRepository.GetAsync(userDto.Login, allowNotFound: true, cancellationToken: cancellationToken);
+
+        if (existedUser is not null)
+            throw new UserAlreadyExistsException();
+
         var user = userDto.ToDomain(passwordHashService.GetPasswordHash(userDto.Password), dateTimeProvider.Now);
         await userRepository.AddAsync(user, cancellationToken);
         await userRepository.SaveChangesAsync(cancellationToken);

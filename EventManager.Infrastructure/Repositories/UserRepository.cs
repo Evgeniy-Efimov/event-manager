@@ -19,15 +19,19 @@ public class UserRepository(AppDbContext context) : IUserRepository
             ?? throw new NotFoundException($"User '{id}' not found");
     }
 
-    public async Task<User> GetAsync(string login, bool withBookings = false, CancellationToken cancellationToken = default)
+    public async Task<User?> GetAsync(string login, bool withBookings = false, bool allowNotFound = true, CancellationToken cancellationToken = default)
     {
         var query = context.Users.AsQueryable();
 
         if (withBookings)
             query = query.Include(u => u.Bookings);
 
-        return (await query.FirstOrDefaultAsync(u => u.Login == login, cancellationToken))
-            ?? throw new NotFoundException($"User '{login}' not found");
+        var user = await query.FirstOrDefaultAsync(u => u.Login == login, cancellationToken);
+
+        if (user is null && !allowNotFound)
+            throw new NotFoundException($"User '{login}' not found");
+
+        return user;
     }
 
     public Task AddAsync(User user, CancellationToken cancellationToken = default)

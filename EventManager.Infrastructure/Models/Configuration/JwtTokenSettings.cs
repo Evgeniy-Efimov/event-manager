@@ -9,4 +9,5 @@ public class JwtTokenSettings
     public required string Issuer { get; init; }
     public required string Audience { get; init; }
     public required int ExpiresInMinutes { get; init; }
+    public required int ClockSkewInMinutes { get; init; }
 }

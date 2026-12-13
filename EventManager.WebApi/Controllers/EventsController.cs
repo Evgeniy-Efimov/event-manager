@@ -2,7 +2,9 @@
 using EventManager.Application.Models.DTO.Booking;
 using EventManager.Application.Models.DTO.Events;
 using EventManager.Application.Services.Interfaces;
+using EventManager.Domain.Enums;
 using EventManager.Domain.Models.Exceptions;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EventManager.WebApi.Controllers;
@@ -11,7 +13,7 @@ namespace EventManager.WebApi.Controllers;
 public class EventsController(
     IEventService eventService,
     IBookingService bookingService,
-    IHttpContextAccessor httpContextAccessor) : BaseController(httpContextAccessor)
+    IHttpContextAccessor httpContextAccessor) : ApiControllerBase(httpContextAccessor)
 {
     /// <summary>
     /// Get event by ID
@@ -48,6 +50,7 @@ public class EventsController(
     /// <param name="eventDto">CreateEventDto</param>
     /// <param name="cancellationToken"></param>
     /// <returns>Created event with status 201</returns>
+    [Authorize(Roles = nameof(UserRole.Admin))]
     [HttpPost]
     [Consumes("application/json")]
     [Produces("application/json")]
@@ -67,6 +70,7 @@ public class EventsController(
     /// <param name="eventDto">UpdateEventDto</param>
     /// <param name="cancellationToken"></param>
     /// <returns>Empty response with status 204</returns>
+    [Authorize(Roles = nameof(UserRole.Admin))]
     [HttpPut("{id}")]
     [Consumes("application/json")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
@@ -90,6 +94,7 @@ public class EventsController(
     /// <param name="id">Event ID</param>
     /// <param name="cancellationToken"></param>
     /// <returns>Empty response with status 204</returns>
+    [Authorize(Roles = nameof(UserRole.Admin))]
     [HttpDelete("{id}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
