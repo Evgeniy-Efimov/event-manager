@@ -15,9 +15,9 @@ public class UserService(
 {
     public async Task<string> CreateJwtTokenAsync(LoginDto loginDto, CancellationToken cancellationToken = default)
     {
-        var user = await userRepository.GetAsync(loginDto.Login, allowNotFound: false, cancellationToken: cancellationToken);
+        var user = await userRepository.GetAsync(loginDto.Login, allowNotFound: true, cancellationToken: cancellationToken);
 
-        if (!passwordHashService.VerifyPassword(loginDto.Password, user!.PasswordHash))
+        if (user is null || !passwordHashService.VerifyPassword(loginDto.Password, user.PasswordHash))
             throw new AuthenticationFailedException();
 
         return jwtTokenService.GenerateToken(user);

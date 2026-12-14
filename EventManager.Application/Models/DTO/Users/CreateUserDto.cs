@@ -6,7 +6,7 @@ namespace EventManager.Application.Models.DTO.Users;
 public class CreateUserDto : IValidatableObject
 {
     [Required]
-    [StringLength(50)]
+    [StringLength(50, MinimumLength = 3)]
     public required string Login { get; init; }
 
     public UserRole? Role { get; init; }

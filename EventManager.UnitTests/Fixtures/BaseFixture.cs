@@ -39,7 +39,9 @@ public abstract class BaseFixture
     }
 
     public static User Admin => CreateUser(Guid.Parse("e36c2d5d-ebdf-423d-aa68-ab6ef1cca338"), "admin", UserRole.Admin);
-    public static User User => CreateUser(Guid.Parse("a40aa935-23eb-4093-97dd-17d607c06d7d"), "user", UserRole.User);
+    public const string UserPassword = "TestPassword123!";
+    public static User User => CreateUser(Guid.Parse("a40aa935-23eb-4093-97dd-17d607c06d7d"),
+        "user", UserRole.User, passwordHash: "FFC121A2210958BF74E5A874668F3D978D24B6A8241496CCFF3C0EA245E4F126");
     public static User UserWithoutBookings => CreateUser(Guid.Parse("e2fb609d-4cb1-40d6-b2ae-c1aea2b0aa42"), "userwithoutbookings", UserRole.User);
 
     public static User CreateUser(Guid id, string login, UserRole role, string? passwordHash = null)
