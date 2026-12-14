@@ -8,17 +8,6 @@ namespace EventManager.Infrastructure.Repositories;
 
 public class UserRepository(AppDbContext context) : IUserRepository
 {
-    public async Task<User> GetAsync(Guid id, bool withBookings = false, CancellationToken cancellationToken = default)
-    {
-        var query = context.Users.AsQueryable();
-
-        if (withBookings)
-            query = query.Include(u => u.Bookings);
-
-        return (await query.FirstOrDefaultAsync(u => u.Id == id, cancellationToken))
-            ?? throw new NotFoundException($"User '{id}' not found");
-    }
-
     public async Task<User?> GetAsync(string login, bool withBookings = false, bool allowNotFound = true, CancellationToken cancellationToken = default)
     {
         var query = context.Users.AsQueryable();

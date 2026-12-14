@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace EventManager.Infrastructure.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261212120009_UserEntity")]
+    [Migration("20261214143928_UserEntity")]
     partial class UserEntity
     {
         /// <inheritdoc />
@@ -167,7 +167,7 @@ namespace EventManager.Infrastructure.Migrations
                     b.HasOne("EventManager.Domain.Models.User", "User")
                         .WithMany("Bookings")
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_bookings_users_user_id");
 

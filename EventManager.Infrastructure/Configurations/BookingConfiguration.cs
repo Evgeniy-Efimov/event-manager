@@ -24,6 +24,7 @@ public class BookingConfiguration : IEntityTypeConfiguration<Booking>
         builder
             .HasOne(b => b.User)
             .WithMany(e => e.Bookings)
-            .HasForeignKey(b => b.UserId);
+            .HasForeignKey(b => b.UserId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

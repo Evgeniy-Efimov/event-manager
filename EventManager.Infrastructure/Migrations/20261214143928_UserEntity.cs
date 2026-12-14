@@ -51,7 +51,7 @@ namespace EventManager.Infrastructure.Migrations
                 column: "user_id",
                 principalTable: "users",
                 principalColumn: "id",
-                onDelete: ReferentialAction.Cascade);
+                onDelete: ReferentialAction.Restrict);
         }
 
         /// <inheritdoc />
