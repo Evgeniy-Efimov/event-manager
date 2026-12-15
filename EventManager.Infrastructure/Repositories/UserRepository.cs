@@ -8,7 +8,7 @@ namespace EventManager.Infrastructure.Repositories;
 
 public class UserRepository(AppDbContext context) : IUserRepository
 {
-    public async Task<User?> GetAsync(string login, bool withBookings = false, bool allowNotFound = true, CancellationToken cancellationToken = default)
+    public async Task<User?> GetAsync(string login, bool withBookings = false, bool allowNotFound = false, CancellationToken cancellationToken = default)
     {
         var query = context.Users.AsQueryable();
 
