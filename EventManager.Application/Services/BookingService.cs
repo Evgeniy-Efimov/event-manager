@@ -125,7 +125,7 @@ public class BookingService(
     private static Booking Process(Booking booking, BookingStatus[] allowedStatuses, Action<Booking> process)
     {
         if (!allowedStatuses.Contains(booking.Status))
-            throw new ValidationException($"Can't process booking in status '{booking.Status}'");
+            throw new ValidationException(nameof(Booking.Status), $"Can't process booking in status '{booking.Status}'");
 
         process(booking);
 

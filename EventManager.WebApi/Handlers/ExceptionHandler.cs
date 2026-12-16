@@ -20,21 +20,21 @@ public class ExceptionHandler(ILogger<ExceptionHandler> logger) : IExceptionHand
                 Detail = notFoundException.Message,
                 Instance = httpContext.Request.Path
             },
-            ValidationException validationException => new ValidationProblemDetails
+            ValidationException validationException => new ValidationProblemDetails(validationException.Errors)
             {
                 Status = StatusCodes.Status400BadRequest,
                 Title = "Validation failed",
                 Detail = validationException.Message,
                 Instance = httpContext.Request.Path
             },
-            StartedEventBookingException startedEventBookingException => new ValidationProblemDetails
+            StartedEventBookingException startedEventBookingException => new ValidationProblemDetails(startedEventBookingException.Errors)
             {
                 Status = StatusCodes.Status400BadRequest,
                 Title = "Validation failed",
                 Detail = startedEventBookingException.Message,
                 Instance = httpContext.Request.Path
             },
-            InvalidCredentialsException invalidCredentialsException => new ValidationProblemDetails
+            InvalidCredentialsException invalidCredentialsException => new ValidationProblemDetails(invalidCredentialsException.Errors)
             {
                 Status = StatusCodes.Status400BadRequest,
                 Title = "Validation failed",
@@ -85,10 +85,7 @@ public class ExceptionHandler(ILogger<ExceptionHandler> logger) : IExceptionHand
             logger.LogError(exception, "Request processing error");
         }
 
-        httpContext.Response.StatusCode = problemDetails.Status!.Value;
-        httpContext.Response.ContentType = "application/json";
-
-        await httpContext.Response.WriteAsJsonAsync(problemDetails, cancellationToken);
+        await Results.Problem(problemDetails).ExecuteAsync(httpContext);
 
         return true;
     }

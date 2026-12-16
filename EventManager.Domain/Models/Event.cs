@@ -37,8 +37,8 @@ public class Event : BaseEntity
     {
         Title = title;
         Description = description;
-        StartAt = startAt ?? throw new ValidationException("StartAt required");
-        EndAt = endAt ?? throw new ValidationException("EndAt required");
+        StartAt = startAt ?? throw new ValidationException(nameof(StartAt), "StartAt required");
+        EndAt = endAt ?? throw new ValidationException(nameof(EndAt), "EndAt required");
         UpdatedAt = updatedAt;
     }
 

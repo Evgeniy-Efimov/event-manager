@@ -80,7 +80,7 @@ public class EventsController(
     {
         if (id != eventDto.Id)
         {
-            throw new ValidationException($"Event id mismatch, route: {id}, DTO: {eventDto.Id}");
+            throw new ValidationException(nameof(UpdateEventDto.Id), $"Event id mismatch, route: {id}, DTO: {eventDto.Id}");
         }
 
         await eventService.UpdateAsync(eventDto, cancellationToken);

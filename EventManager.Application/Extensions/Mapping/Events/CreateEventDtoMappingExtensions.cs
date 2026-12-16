@@ -11,9 +11,9 @@ public static class CreateEventDtoMappingExtensions
         return new Event(
             eventDto.Title,
             eventDto.Description,
-            eventDto.StartAt ?? throw new ValidationException("StartAt required"),
-            eventDto.EndAt ?? throw new ValidationException("EndAt required"),
-            eventDto.TotalSeats ?? throw new ValidationException("TotalSeats required"),
+            eventDto.StartAt ?? throw new ValidationException(nameof(Event.StartAt), "StartAt required"),
+            eventDto.EndAt ?? throw new ValidationException(nameof(Event.EndAt), "EndAt required"),
+            eventDto.TotalSeats ?? throw new ValidationException(nameof(Event.TotalSeats), "TotalSeats required"),
             createdAt: createdAt);
     }
 }

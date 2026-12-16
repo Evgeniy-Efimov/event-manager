@@ -1,4 +1,5 @@
 ﻿using EventManager.Domain.Enums;
+using EventManager.Domain.Models.Exceptions;
 
 namespace EventManager.Domain.Models;
 
@@ -37,7 +38,7 @@ public class Booking : BaseEntity
     private void ChangeStatus(DateTime updatedAt, BookingStatus status)
     {
         if (Status == status)
-            return;
+            throw new ValidationException(nameof(Status), $"Booking already in status '{status}'");
 
         Status = status;
         UpdatedAt = updatedAt;
