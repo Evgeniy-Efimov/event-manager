@@ -13,8 +13,10 @@ public class EventBookingRelationshipTests(PostgreSqlContainerFixture fixture) :
         using var arrangeContext = CreateDbContext();
         var eventId = Guid.NewGuid();
         var bookingId = Guid.NewGuid();
+        var user = UserDataBuilder.CreateUser();
         arrangeContext.Events.Add(EventDataBuilder.CreateEvent(id: eventId));
-        arrangeContext.Bookings.Add(BookingDataBuilder.CreateBooking(id: bookingId, eventId: eventId));
+        arrangeContext.Users.Add(user);
+        arrangeContext.Bookings.Add(BookingDataBuilder.CreateBooking(id: bookingId, eventId: eventId, userId: user.Id));
         await arrangeContext.SaveChangesAsync();
         using var actContext = CreateDbContext();
 
@@ -39,8 +41,10 @@ public class EventBookingRelationshipTests(PostgreSqlContainerFixture fixture) :
         using var arrangeContext = CreateDbContext();
         var eventId = Guid.NewGuid();
         var bookingId = Guid.NewGuid();
+        var user = UserDataBuilder.CreateUser();
         arrangeContext.Events.Add(EventDataBuilder.CreateEvent(id: eventId));
-        arrangeContext.Bookings.Add(BookingDataBuilder.CreateBooking(id: bookingId, eventId: eventId));
+        arrangeContext.Users.Add(user);
+        arrangeContext.Bookings.Add(BookingDataBuilder.CreateBooking(id: bookingId, eventId: eventId, userId: user.Id));
         await arrangeContext.SaveChangesAsync();
         using var actContext = CreateDbContext();
 

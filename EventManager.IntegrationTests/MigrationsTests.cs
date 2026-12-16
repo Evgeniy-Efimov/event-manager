@@ -6,7 +6,7 @@ namespace EventManager.IntegrationTests;
 public class MigrationsTests(PostgreSqlContainerFixture fixture) : PostgreSqlTestBase(fixture)
 {
     [Fact]
-    public async Task GetMigrations_ReturnsAppliedInitialWithoutPending()
+    public async Task GetMigrations_ReturnsAppliedWithoutPending()
     {
         // Arrange
         using var context = CreateDbContext();
@@ -18,6 +18,8 @@ public class MigrationsTests(PostgreSqlContainerFixture fixture) : PostgreSqlTes
         // Assert
         var initialCreateMigration = appliedMigrations.FirstOrDefault(m => m.EndsWith("_InitialCreate"));
         Assert.NotNull(initialCreateMigration);
+        var userEntityMigration = appliedMigrations.FirstOrDefault(m => m.EndsWith("_UserEntity"));
+        Assert.NotNull(userEntityMigration);
         Assert.Empty(pendingMigrations);
     }
 }

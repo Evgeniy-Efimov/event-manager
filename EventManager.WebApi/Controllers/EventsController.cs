@@ -2,14 +2,18 @@
 using EventManager.Application.Models.DTO.Booking;
 using EventManager.Application.Models.DTO.Events;
 using EventManager.Application.Services.Interfaces;
+using EventManager.Domain.Enums;
 using EventManager.Domain.Models.Exceptions;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EventManager.WebApi.Controllers;
 
-[ApiController]
 [Route("api/[controller]")]
-public class EventsController(IEventService eventService, IBookingService bookingService) : ControllerBase
+public class EventsController(
+    IEventService eventService,
+    IBookingService bookingService,
+    IHttpContextAccessor httpContextAccessor) : ApiControllerBase(httpContextAccessor)
 {
     /// <summary>
     /// Get event by ID
@@ -46,6 +50,7 @@ public class EventsController(IEventService eventService, IBookingService bookin
     /// <param name="eventDto">CreateEventDto</param>
     /// <param name="cancellationToken"></param>
     /// <returns>Created event with status 201</returns>
+    [Authorize(Roles = nameof(UserRole.Admin))]
     [HttpPost]
     [Consumes("application/json")]
     [Produces("application/json")]
@@ -65,6 +70,7 @@ public class EventsController(IEventService eventService, IBookingService bookin
     /// <param name="eventDto">UpdateEventDto</param>
     /// <param name="cancellationToken"></param>
     /// <returns>Empty response with status 204</returns>
+    [Authorize(Roles = nameof(UserRole.Admin))]
     [HttpPut("{id}")]
     [Consumes("application/json")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
@@ -74,7 +80,7 @@ public class EventsController(IEventService eventService, IBookingService bookin
     {
         if (id != eventDto.Id)
         {
-            throw new ValidationException($"Event id mismatch, route: {id}, DTO: {eventDto.Id}");
+            throw new ValidationException(nameof(UpdateEventDto.Id), $"Event id mismatch, route: {id}, DTO: {eventDto.Id}");
         }
 
         await eventService.UpdateAsync(eventDto, cancellationToken);
@@ -88,6 +94,7 @@ public class EventsController(IEventService eventService, IBookingService bookin
     /// <param name="id">Event ID</param>
     /// <param name="cancellationToken"></param>
     /// <returns>Empty response with status 204</returns>
+    [Authorize(Roles = nameof(UserRole.Admin))]
     [HttpDelete("{id}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -111,7 +118,7 @@ public class EventsController(IEventService eventService, IBookingService bookin
     [ProducesResponseType(StatusCodes.Status409Conflict)]
     public async Task<IActionResult> CreateBooking(Guid id, CancellationToken cancellationToken)
     {
-        var created = await bookingService.CreateAsync(id, cancellationToken);
+        var created = await bookingService.CreateAsync(id, GetUser(), cancellationToken);
         Response.Headers.Location = Url.Action(
             nameof(BookingsController.GetById),
             "Bookings",

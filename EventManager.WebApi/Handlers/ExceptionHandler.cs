@@ -20,17 +20,55 @@ public class ExceptionHandler(ILogger<ExceptionHandler> logger) : IExceptionHand
                 Detail = notFoundException.Message,
                 Instance = httpContext.Request.Path
             },
-            ValidationException validationException => new ValidationProblemDetails
+            ValidationException validationException => new ValidationProblemDetails(validationException.Errors)
             {
                 Status = StatusCodes.Status400BadRequest,
                 Title = "Validation failed",
                 Detail = validationException.Message,
                 Instance = httpContext.Request.Path
             },
+            StartedEventBookingException startedEventBookingException => new ValidationProblemDetails(startedEventBookingException.Errors)
+            {
+                Status = StatusCodes.Status400BadRequest,
+                Title = "Validation failed",
+                Detail = startedEventBookingException.Message,
+                Instance = httpContext.Request.Path
+            },
+            InvalidCredentialsException invalidCredentialsException => new ValidationProblemDetails(invalidCredentialsException.Errors)
+            {
+                Status = StatusCodes.Status400BadRequest,
+                Title = "Validation failed",
+                Detail = invalidCredentialsException.Message,
+                Instance = httpContext.Request.Path
+            },
             NoAvailableSeatsException noAvailableSeatsException => new ProblemDetails
             {
                 Status = StatusCodes.Status409Conflict,
                 Title = noAvailableSeatsException.Message,
+                Instance = httpContext.Request.Path
+            },
+            BookingLimitExceededException bookingLimitExceededException => new ProblemDetails
+            {
+                Status = StatusCodes.Status409Conflict,
+                Title = bookingLimitExceededException.Message,
+                Instance = httpContext.Request.Path
+            },
+            UserAlreadyExistsException userAlreadyExistsException => new ProblemDetails
+            {
+                Status = StatusCodes.Status409Conflict,
+                Title = userAlreadyExistsException.Message,
+                Instance = httpContext.Request.Path
+            },
+            AuthenticationFailedException authenticationFailedException => new ProblemDetails
+            {
+                Status = StatusCodes.Status401Unauthorized,
+                Detail = authenticationFailedException.Message,
+                Instance = httpContext.Request.Path
+            },
+            InsufficientPermissionsException insufficientPermissionsException => new ProblemDetails
+            {
+                Status = StatusCodes.Status403Forbidden,
+                Detail = insufficientPermissionsException.Message,
                 Instance = httpContext.Request.Path
             },
             _ => new ProblemDetails
@@ -47,10 +85,7 @@ public class ExceptionHandler(ILogger<ExceptionHandler> logger) : IExceptionHand
             logger.LogError(exception, "Request processing error");
         }
 
-        httpContext.Response.StatusCode = problemDetails.Status!.Value;
-        httpContext.Response.ContentType = "application/json";
-
-        await httpContext.Response.WriteAsJsonAsync(problemDetails, cancellationToken);
+        await Results.Problem(problemDetails).ExecuteAsync(httpContext);
 
         return true;
     }
