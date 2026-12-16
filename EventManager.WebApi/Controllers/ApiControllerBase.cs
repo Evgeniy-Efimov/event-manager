@@ -11,6 +11,6 @@ public abstract class ApiControllerBase(IHttpContextAccessor httpContextAccessor
 {
     protected ClaimsPrincipal GetUser()
     {
-        return httpContextAccessor?.HttpContext?.User ?? throw new AuthenticationFailedException();
+        return httpContextAccessor.HttpContext?.User ?? throw new AuthenticationFailedException();
     }
 }

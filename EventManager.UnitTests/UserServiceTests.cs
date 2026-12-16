@@ -54,11 +54,11 @@ public class UserServiceTests(UserServiceFixture fixture) : IClassFixture<UserSe
         var loginDto = new LoginDto(User.Login, Guid.NewGuid().ToString());
 
         // Act
-        var exception = await Assert.ThrowsAsync<AuthenticationFailedException>(() => UserService.CreateJwtTokenAsync(loginDto));
+        var exception = await Assert.ThrowsAsync<InvalidCredentialsException>(() => UserService.CreateJwtTokenAsync(loginDto));
 
         // Assert
         Assert.NotNull(exception);
-        Assert.Equal("Authentication failed", exception.Message);
+        Assert.Equal("Invalid credentials", exception.Message);
     }
 
     [Fact]
@@ -68,11 +68,11 @@ public class UserServiceTests(UserServiceFixture fixture) : IClassFixture<UserSe
         var loginDto = new LoginDto(Guid.NewGuid().ToString(), UserPassword);
 
         // Act
-        var exception = await Assert.ThrowsAsync<AuthenticationFailedException>(() => UserService.CreateJwtTokenAsync(loginDto));
+        var exception = await Assert.ThrowsAsync<InvalidCredentialsException>(() => UserService.CreateJwtTokenAsync(loginDto));
 
         // Assert
         Assert.NotNull(exception);
-        Assert.Equal("Authentication failed", exception.Message);
+        Assert.Equal("Invalid credentials", exception.Message);
     }
 
     [Fact]

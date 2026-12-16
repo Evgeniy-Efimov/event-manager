@@ -18,7 +18,7 @@ public class UserService(
         var user = await userRepository.GetAsync(loginDto.Login, allowNotFound: true, cancellationToken: cancellationToken);
 
         if (user is null || !passwordHashService.VerifyPassword(loginDto.Password, user.PasswordHash))
-            throw new AuthenticationFailedException();
+            throw new InvalidCredentialsException();
 
         return jwtTokenService.GenerateToken(user);
     }

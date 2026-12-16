@@ -34,6 +34,13 @@ public class ExceptionHandler(ILogger<ExceptionHandler> logger) : IExceptionHand
                 Detail = startedEventBookingException.Message,
                 Instance = httpContext.Request.Path
             },
+            InvalidCredentialsException invalidCredentialsException => new ValidationProblemDetails
+            {
+                Status = StatusCodes.Status400BadRequest,
+                Title = "Validation failed",
+                Detail = invalidCredentialsException.Message,
+                Instance = httpContext.Request.Path
+            },
             NoAvailableSeatsException noAvailableSeatsException => new ProblemDetails
             {
                 Status = StatusCodes.Status409Conflict,
@@ -52,13 +59,13 @@ public class ExceptionHandler(ILogger<ExceptionHandler> logger) : IExceptionHand
                 Title = userAlreadyExistsException.Message,
                 Instance = httpContext.Request.Path
             },
-            AuthenticationFailedException authenticationFailedException => new ValidationProblemDetails
+            AuthenticationFailedException authenticationFailedException => new ProblemDetails
             {
                 Status = StatusCodes.Status401Unauthorized,
                 Detail = authenticationFailedException.Message,
                 Instance = httpContext.Request.Path
             },
-            InsufficientPermissionsException insufficientPermissionsException => new ValidationProblemDetails
+            InsufficientPermissionsException insufficientPermissionsException => new ProblemDetails
             {
                 Status = StatusCodes.Status403Forbidden,
                 Detail = insufficientPermissionsException.Message,
