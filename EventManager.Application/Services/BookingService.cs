@@ -68,7 +68,7 @@ public class BookingService(
                 new BookingsQuery(UserId: userId, Statuses: [BookingStatus.Confirmed, BookingStatus.Pending], EventStartAtAfter: dateTimeProvider.Now),
                 cancellationToken);
 
-            if (activeBookingsCount > BookingConstants.MaxBookingsPerUser)
+            if (activeBookingsCount >= BookingConstants.MaxBookingsPerUser)
                 throw new BookingLimitExceededException(BookingConstants.MaxBookingsPerUser);
 
             await bookingRepository.AddAsync(booking, cancellationToken);

@@ -186,7 +186,7 @@ public class EventServiceTests(EventServiceFixture fixture) : IClassFixture<Even
     public static IEnumerable<object?[]> GetList_FilterByDates_ReturnsExpected_TestData() =>
     [
         [null, null, PaginationConstants.DefaultPageSize, BaseFixture.TestEventsCount],
-        [null, BaseFixture.Today.AddDays(2), 4, 4],
+        [null, BaseFixture.Today.AddDays(2), 5, 5],
         [BaseFixture.Today.AddDays(10), null, 1, 1],
         [BaseFixture.Today.AddDays(5), BaseFixture.Today.AddDays(7), 2, 2]
     ];
@@ -255,7 +255,7 @@ public class EventServiceTests(EventServiceFixture fixture) : IClassFixture<Even
                     Page = 2,
                     PageSize = 3
                 },
-                2, 3, 2, 5
+                2, 3, 1, 4
             };
         }
 

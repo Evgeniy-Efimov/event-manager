@@ -42,7 +42,8 @@ public abstract class BaseFixture
     public const string UserPassword = "TestPassword123!";
     public static User User => CreateUser(Guid.Parse("a40aa935-23eb-4093-97dd-17d607c06d7d"),
         "user", UserRole.User, passwordHash: "FFC121A2210958BF74E5A874668F3D978D24B6A8241496CCFF3C0EA245E4F126");
-    public static User UserWithoutBookings => CreateUser(Guid.Parse("e2fb609d-4cb1-40d6-b2ae-c1aea2b0aa42"), "userwithoutbookings", UserRole.User);
+    public static User FirstUserWithoutBookings => CreateUser(Guid.Parse("e2fb609d-4cb1-40d6-b2ae-c1aea2b0aa42"), "userwithoutbookings1", UserRole.User);
+    public static User SecondUserWithoutBookings => CreateUser(Guid.Parse("ae8e218b-3184-4477-91fc-27412d33b51e"), "userwithoutbookings2", UserRole.User);
 
     public static User CreateUser(Guid id, string login, UserRole role, string? passwordHash = null)
     {
@@ -71,7 +72,8 @@ public abstract class BaseFixture
     public static User[] TestUsers =>
     [
         User,
-        UserWithoutBookings,
+        FirstUserWithoutBookings,
+        SecondUserWithoutBookings,
         Admin
     ];
 
@@ -123,6 +125,7 @@ public abstract class BaseFixture
             startAt: Today.AddDays(5),
             endAt: Today.AddDays(5).AddDays(3),
             totalSeats: 300,
+            availableSeats: 299,
             createdAt: Today.AddDays(5).AddDays(-14),
             updatedAt: Today.AddDays(5).AddDays(-6),
             id: Guid.Parse("e5f6a7b8-c9d0-4e1f-2a3b-4c5d6e7f8a9b")
@@ -221,12 +224,12 @@ public abstract class BaseFixture
         ),
         new (
             "Marketing Lecture",
-            "Digital Marketing 2026",
-            startAt: Today.AddDays(4),
-            endAt: Today.AddDays(4).AddHours(2),
+            "Digital Marketing",
+            startAt: Today.AddDays(-4),
+            endAt: Today.AddDays(-4).AddHours(2),
             totalSeats: 100,
-            createdAt: Today.AddDays(4).AddDays(-10),
-            updatedAt: Today.AddDays(4).AddDays(-3),
+            createdAt: Today.AddDays(-4).AddDays(-10),
+            updatedAt: Today.AddDays(-4).AddDays(-3),
             id: Guid.Parse("c5d6e7f8-a9b0-4c1d-2e3f-4a5b6c7d8e9f")
         )
     ];
@@ -307,7 +310,7 @@ public abstract class BaseFixture
         ),
         new (
             eventId: Guid.Parse("c9d0e1f2-a3b4-4c5d-6e7f-8a9b0c1d2e3f"),
-            BookingStatus.Rejected,
+            BookingStatus.Cancelled,
             processedAt: Today.AddDays(-59),
             createdAt: Today.AddDays(-60),
             updatedAt: Today.AddDays(-59),
