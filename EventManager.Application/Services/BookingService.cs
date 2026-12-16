@@ -57,7 +57,7 @@ public class BookingService(
         await using (await eventLock.LockAsync(cancellationToken))
         {
             var @event = await eventService.GetDomainAsync(eventId, cancellationToken);
-            
+
             if (dateTimeProvider.Now > @event.StartAt)
                 throw new StartedEventBookingException();
 

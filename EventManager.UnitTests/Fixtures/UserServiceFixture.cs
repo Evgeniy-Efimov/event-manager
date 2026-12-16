@@ -13,7 +13,7 @@ namespace EventManager.UnitTests.Fixtures;
 
 public class UserServiceFixture : BaseFixture
 {
-    public static readonly JwtTokenSettings JwtTokenSettings = new ()
+    public static readonly JwtTokenSettings JwtTokenSettings = new()
     {
         SecretKey = "test-secret-key-for-32-char-token",
         SecurityAlgorithm = "HS256",
@@ -23,7 +23,7 @@ public class UserServiceFixture : BaseFixture
         ClockSkewInMinutes = 10
     };
 
-    public static readonly TokenValidationParameters JwtTokenValidationParameters = new ()
+    public static readonly TokenValidationParameters JwtTokenValidationParameters = new()
     {
         ValidateIssuer = true,
         ValidIssuer = JwtTokenSettings.Issuer,
